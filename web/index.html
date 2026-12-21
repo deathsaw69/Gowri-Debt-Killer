@@ -181,8 +181,9 @@ main{padding-bottom:70px}.blade{min-height:236px}body:has(#limit:focus,.draft in
 <script>
 {
 const $=i=>document.getElementById(i);
-const CATS=['Food','Groceries','Travel and fuel','Shopping','Bills','Loans and EMIs','Home','Health','Fun','Family and friends','Other'];
+const CATS=['Food','Groceries','Travel and fuel','Shopping','Bills','Loans and EMIs','Home','Health','Cats','Fun','Family and friends','Other'];
 const WORDS=[
+ ['Cats',/\b(cats?|kittens?|kitty|whiskas|royal canin|me-?o|sheba|drools|litter|vets?|veterin\w*|pet ?(food|shop|store|clinic|care|hospital)|supertails|heads up for tails)\b/i],
  ['Loans and EMIs',/\b(emi|loan|credit card|card bill|repay\w*|instal\w*)\b/i],
  ['Groceries',/\b(grocer\w*|blinkit|zepto|instamart|bigbasket|dmart|vegetables?|fruits?|milk|eggs?|chicken|kirana|supermarket|super ?mart|provision\w*|stores?|bazaar|more retail|licious)\b/i],
  ['Travel and fuel',/\b(petrol\w*|indian ?oil|hpcl|bpcl|bharat petroleum|hindustan petroleum|shell|namma yatri|makemytrip|redbus|diesel|fuel|uber|ola|rapido|cab|taxi|auto|metro|bus|train|irctc|flight|toll|fastag|parking|charging|travel|travels)\b/i],
