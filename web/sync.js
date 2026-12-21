@@ -9,7 +9,7 @@ const show=c=>c.match(/.{1,5}/g).join('-');
 const mint=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>AB[b&31]).join('');
 const b64=u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s)}, un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let code=get('dk.code',''), id, key, raw=get('dk.raw',{l:{},e:{}}), q=get('dk.q',{}), view={l:{},e:{}}, subs=[], known=!URL_||!!get('dk.seen',0), live=false, es, busy=false, chain=Promise.resolve();
-const memo=new Map;
+const memo=new Map, here=()=>location.origin+location.pathname.replace(/^\/+/,'/');
 
 async function keys(){
   id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('dk-id:'+code)))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -51,8 +51,8 @@ window.DKvoice={get(){const m=view.l.voice;if(!m?.n)return null;let d='';for(let
   async set(d,type){const old=view.l.voice?.n||0,n=d?Math.ceil(d.length/2880):0,id=mint().slice(0,8);if(n>40)throw{size:true};
     if(!n)await write('l/voice',null);for(let i=0;i<n;i++)await write('l/voice'+i,{id,d:d.slice(i*2880,(i+1)*2880)});if(n)await write('l/voice',{id,n,type});for(let i=n;i<old;i++)await write('l/voice'+i,null)},
   onchange(f){let was;subs.push(()=>{const k=DKvoice.get()?.id;if(k!==was){was=k;f()}})},
-  // the escaped first letter makes the Android app hand this address to the phone's browser
-  link:()=>location.origin+location.pathname.replace(/^\/([A-Za-z])/,(_,c)=>'/%'+c.charCodeAt(0).toString(16))+'#voice-'+code};
+  // the doubled slash makes the Android app hand this address to the phone's browser
+  link:()=>here().replace(location.origin,location.origin+'/')+'#voice-'+code};
 const list={doc:i=>({set:d=>write('e/'+i,d),delete:()=>write('e/'+i,null)}),onSnapshot:f=>sub(f,()=>{const e=freeze(view.e),docs=Object.keys(e).map(k=>({id:k,data:()=>e[k]}));return{docs,size:docs.length,metadata:meta(),sig:e}})};
 const sample=async()=>({text:''});
 sample.limits=async()=>({images:{maxCount:10,mediaTypes:['image/png','image/jpeg','image/webp','image/gif','image/bmp']}});
@@ -78,8 +78,8 @@ addEventListener('DOMContentLoaded',()=>{
   $('dksend').onclick=e=>{const t=msg();if(window.Phone?.share)Phone.share(t);else if(navigator.share)navigator.share({text:t}).catch(()=>{});else copy(t,e.currentTarget)};
   $('dkdone').onclick=()=>D.close();$('dkother').onclick=()=>screen('dkjoin');
   $('dkopen').onclick=()=>{$('dkcopy').textContent='Copy code';$('dksend').textContent='Send code';screen('dkcode')};$('dkopen').hidden=!URL_;
-  status();const h=location.hash.match(/^#join-([0-9A-Za-z-]+)$/);if(h){history.replaceState(null,'',location.pathname);const c=tidy(h[1]);if(c.length===20&&!code&&URL_){begin(c,false);return}}
-  const v=location.hash.match(/^#voice-([0-9A-Za-z-]+)$/);if(v&&URL_){history.replaceState(null,'',location.pathname);const c=tidy(v[1]);if(c.length===20){if(code&&code!==c){begin(code,false);screen('dkjoin');$('dkin').value=show(c);return}begin(c,false);setTimeout(()=>$('opts').click(),600);return}}
+  status();const h=location.hash.match(/^#join-([0-9A-Za-z-]+)$/);if(h){history.replaceState(null,'',here());const c=tidy(h[1]);if(c.length===20&&!code&&URL_){begin(c,false);return}}
+  const v=location.hash.match(/^#voice-([0-9A-Za-z-]+)$/);if(v&&URL_){history.replaceState(null,'',here());const c=tidy(v[1]);if(c.length===20){if(code&&code!==c){begin(code,false);screen('dkjoin');$('dkin').value=show(c);return}begin(c,false);setTimeout(()=>$('opts').click(),600);return}}
   if(code)begin(code,false);else if(URL_)screen('dkstart');else begin(mint(),true);
   setTimeout(()=>window.DKwarm?.(),2500)});
 
