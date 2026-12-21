@@ -1,0 +1,22 @@
+name: Android app
+on:
+  push: {branches: [main], paths: ['android/**', '.github/workflows/apk.yml']}
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr A-Z a-z); repo=${GITHUB_REPOSITORY#*/}
+          if [ "$(echo "$repo" | tr A-Z a-z)" = "$owner.github.io" ]; then url="https://$owner.github.io/"; else url="https://$owner.github.io/$repo/"; fi
+          android/build.sh "$url" "$GITHUB_RUN_NUMBER"
+          mv "android/out/Debt Killer.apk" DebtKiller.apk
+      - name: Release
+        run: gh release create "app-$GITHUB_RUN_NUMBER" DebtKiller.apk --title "Debt Killer 1.$GITHUB_RUN_NUMBER" --notes "Download DebtKiller.apk on an Android phone and open it to install."

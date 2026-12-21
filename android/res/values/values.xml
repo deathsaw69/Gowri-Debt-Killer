@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app">Debt Killer</string>
+  <string name="home">HOME_URL</string>
+  <style name="Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">#ff150709</item><item name="android:statusBarColor">#ffb3101c</item><item name="android:navigationBarColor">#ff150709</item><item name="android:colorAccent">#ffb3101c</item>
+  </style>
+</resources>
