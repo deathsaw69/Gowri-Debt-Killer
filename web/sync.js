@@ -23,7 +23,7 @@ const emit=()=>chain=chain.then(async()=>{const m={};for(const g of'le')for(cons
 
 function status(){const el=document.getElementById('dkstat');if(!el)return;const n=Object.keys(q).length;const t=!URL_?'This phone only':!navigator.onLine||!live?(n?'Offline, will sync':'Offline'):n?'Syncing':'Synced';if(el.textContent!==t)el.textContent=t}
 async function flush(){if(busy||!URL_||!id)return;busy=true;
-  try{for(const p of Object.keys(q)){const v=q[p],r=await fetch(`${URL_}/b/${id}/${p}.json`,v==null?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(v)});
+  try{for(let p;p=Object.keys(q)[0];){const v=q[p],r=await fetch(`${URL_}/b/${id}/${p}.json`,v==null?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(v)});
     if(!r.ok)throw r.status;const[g,k]=[p[0],p.slice(2)];raw[g]??={};if(v==null)delete raw[g][k];else raw[g][k]=v;if(q[p]===v)delete q[p];put('dk.raw',raw);put('dk.q',q)}}catch{}
   busy=false;status()}
 async function write(p,v){q[p]=v===null?null:await seal(p,v);await emit();status();flush()}
@@ -45,7 +45,14 @@ let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h
 const meta=()=>({fromCache:!known});
 const sub=(f,make)=>{let old;const g=()=>{const s=make(),k=JSON.stringify([s.sig,s.metadata]);if(k!==old){old=k;f(s)}};subs.push(g);g();return()=>subs=subs.filter(x=>x!==g)};
 const freeze=v=>v&&JSON.parse(JSON.stringify(v));
-const limits={async set(d){for(const m in d.limits)await write('l/'+m,d.limits[m])},onSnapshot:f=>sub(f,()=>{const l=freeze(view.l);return{exists:!!Object.keys(l).length,data:()=>({limits:l}),metadata:meta(),sig:l}})};limits.update=limits.set;
+const limits={async set(d){for(const m in d.limits)await write('l/'+m,d.limits[m])},onSnapshot:f=>sub(f,()=>{const l=Object.fromEntries(Object.entries(view.l).filter(([k])=>/^\d{4}-\d\d$/.test(k)));return{exists:!!Object.keys(l).length,data:()=>({limits:l}),metadata:meta(),sig:l}})};limits.update=limits.set;
+// a short recording, split into pieces small enough for the database rules
+window.DKvoice={get(){const m=view.l.voice;if(!m?.n)return null;let d='';for(let i=0;i<m.n;i++){const c=view.l['voice'+i];if(c?.id!==m.id)return null;d+=c.d}return{id:m.id,type:m.type,data:d}},
+  async set(d,type){const old=view.l.voice?.n||0,n=d?Math.ceil(d.length/2880):0,id=mint().slice(0,8);if(n>40)throw{size:true};
+    if(!n)await write('l/voice',null);for(let i=0;i<n;i++)await write('l/voice'+i,{id,d:d.slice(i*2880,(i+1)*2880)});if(n)await write('l/voice',{id,n,type});for(let i=n;i<old;i++)await write('l/voice'+i,null)},
+  onchange(f){let was;subs.push(()=>{const k=DKvoice.get()?.id;if(k!==was){was=k;f()}})},
+  // the escaped first letter makes the Android app hand this address to the phone's browser
+  link:()=>location.origin+location.pathname.replace(/^\/([A-Za-z])/,(_,c)=>'/%'+c.charCodeAt(0).toString(16))+'#voice-'+code};
 const list={doc:i=>({set:d=>write('e/'+i,d),delete:()=>write('e/'+i,null)}),onSnapshot:f=>sub(f,()=>{const e=freeze(view.e),docs=Object.keys(e).map(k=>({id:k,data:()=>e[k]}));return{docs,size:docs.length,metadata:meta(),sig:e}})};
 const sample=async()=>({text:''});
 sample.limits=async()=>({images:{maxCount:10,mediaTypes:['image/png','image/jpeg','image/webp','image/gif','image/bmp']}});
@@ -72,6 +79,7 @@ addEventListener('DOMContentLoaded',()=>{
   $('dkdone').onclick=()=>D.close();$('dkother').onclick=()=>screen('dkjoin');
   $('dkopen').onclick=()=>{$('dkcopy').textContent='Copy code';$('dksend').textContent='Send code';screen('dkcode')};$('dkopen').hidden=!URL_;
   status();const h=location.hash.match(/^#join-([0-9A-Za-z-]+)$/);if(h){history.replaceState(null,'',location.pathname);const c=tidy(h[1]);if(c.length===20&&!code&&URL_){begin(c,false);return}}
+  const v=location.hash.match(/^#voice-([0-9A-Za-z-]+)$/);if(v&&URL_){history.replaceState(null,'',location.pathname);const c=tidy(v[1]);if(c.length===20){if(code&&code!==c){begin(code,false);screen('dkjoin');$('dkin').value=show(c);return}begin(c,false);setTimeout(()=>$('opts').click(),600);return}}
   if(code)begin(code,false);else if(URL_)screen('dkstart');else begin(mint(),true);
   setTimeout(()=>window.DKwarm?.(),2500)});
 

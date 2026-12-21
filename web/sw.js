@@ -1,7 +1,7 @@
 // Opens without internet: newest version when online, last saved copy when not.
-const C='dk-2',V=['vendor/tesseract.min.js','vendor/worker.min.js','vendor/tesseract-core-simd-lstm.wasm.js','vendor/eng.traineddata.gz'],F=['./','config.js','sync.js','ocr.js','fonts.css','manifest.webmanifest','icon-192.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F).then(()=>c.addAll(V).catch(()=>{}))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dk-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const C='dk-3',B='dk-big-1',V=['audio/night.mp3','audio/scream1.mp3','audio/scream2.mp3','audio/scream3.mp3','audio/scream4.mp3','audio/scream5.mp3','vendor/tesseract.min.js','vendor/worker.min.js','vendor/tesseract-core-simd-lstm.wasm.js','vendor/eng.traineddata.gz'],F=['./','config.js','sync.js','ocr.js','audio.js','fonts.css','manifest.webmanifest','icon-192.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>caches.open(B)).then(c=>Promise.all(V.map(u=>c.match(u).then(h=>h||c.add(u)))).catch(()=>{})).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dk-')&&x!==C&&x!==B).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  const big=/\/(vendor|fonts)\//.test(u.pathname), save=r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}, old=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):undefined));
+  const big=/\/(vendor|fonts|audio)\//.test(u.pathname), save=r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(big?B:C).then(c=>c.put(e.request,k)))}return r}, old=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):undefined));
   e.respondWith(big?old().then(r=>r||fetch(e.request).then(save)):fetch(e.request,{cache:'no-cache'}).then(save).catch(()=>old().then(r=>r||Response.error())))});
