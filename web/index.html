@@ -77,7 +77,7 @@ h1{font:400 clamp(50px,13vw,104px)/.92 Creepster,Impact,fantasy;letter-spacing:.
 .month h2{margin:0;text-align:center}
 .month button{width:46px;padding:0;font-size:22px;line-height:1}
 .cleaver{display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,17vw,170px)}
-.blade{--c:#c9cfd1;position:relative;min-height:clamp(268px,38vw,316px);border-radius:12px 3px 8px 40px;overflow:hidden;color:#1d0709;background:color-mix(in srgb,var(--c) 40%,#dce1e3);display:flex;flex-direction:column;justify-content:flex-end;padding:22px clamp(16px,4vw,34px) 34px}
+.blade{--c:#c9cfd1;position:relative;min-height:clamp(268px,38vw,316px);border-radius:12px 3px 8px 40px;overflow:hidden;color:#1d0709;background:color-mix(in srgb,var(--c) 40%,#dce1e3);display:flex;flex-direction:column;justify-content:flex-end;padding:70px clamp(16px,4vw,34px) 34px}
 .blade>*{position:relative}
 .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--c);transition:width .7s cubic-bezier(.2,.8,.2,1),background .5s}
 .shine{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff59 0 9px,transparent 9px)}
@@ -90,7 +90,7 @@ h1{font:400 clamp(50px,13vw,104px)/.92 Creepster,Impact,fantasy;letter-spacing:.
 .handle{align-self:start;margin-top:26px;height:86px;border-radius:0 16px 34px 0;background:linear-gradient(180deg,#8a4a30 0 14px,#613020 14px 66px,#451f14 66px);display:flex;align-items:center;justify-content:space-evenly;border-left:9px solid #8d9698}
 .handle i{width:clamp(7px,1.6vw,13px);aspect-ratio:1;border-radius:50%;background:#d8bd90;box-shadow:inset 0 -2px 0 #0004}
 .under{display:block;width:calc(100% - clamp(44px,17vw,170px));height:62px;fill:var(--blood);margin-top:-1px;padding-left:30px}
-.setup{margin-top:60px}.setup label{display:block;font-weight:700;font-size:clamp(21px,5vw,28px);line-height:1.15;margin-bottom:12px}
+.setup{margin-top:0}.setup label{display:block;font-weight:700;font-size:clamp(21px,5vw,28px);line-height:1.15;margin-bottom:12px}
 .setup div{display:flex;flex-wrap:wrap;gap:8px}.setup input{flex:1 1 150px;background:#fff;border-color:#1d070955;color:#1d0709;font-size:21px;font-weight:600}
 .setup .bare{color:#1d0709}
 </style>
@@ -226,7 +226,7 @@ function render(){
     $('lab').textContent=left<0?'Over your limit by':'Left to spend';
     $('left').textContent=rs(Math.abs(left));
     $('of').textContent=(left<0?rs(spent)+' spent of '+rs(lim):Math.floor(pct)+'% of '+rs(lim)+' left');
-    const n=$('left').textContent.length;$('left').style.fontSize=n>9?`clamp(32px,${Math.floor(98/n)}vw,${Math.floor(900/n)}px)`:'';
+    const n=$('left').textContent.length;$('left').style.fontSize=n>9?`clamp(27px,${Math.floor(94/n)}vw,${Math.floor(900/n)}px)`:'';
   }
   $('two').hidden=!list.length;
   $('count').textContent=list.length+(list.length===1?' expense, ':' expenses, ')+rs(spent);
