@@ -45,7 +45,7 @@ let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h
 const meta=()=>({fromCache:!known});
 const sub=(f,make)=>{let old;const g=()=>{const s=make(),k=JSON.stringify([s.sig,s.metadata]);if(k!==old){old=k;f(s)}};subs.push(g);g();return()=>subs=subs.filter(x=>x!==g)};
 const freeze=v=>v&&JSON.parse(JSON.stringify(v));
-const limits={async set(d){for(const m in d.limits)await write('l/'+m,d.limits[m])},onSnapshot:f=>sub(f,()=>{const l=Object.fromEntries(Object.entries(view.l).filter(([k])=>/^\d{4}-\d\d$/.test(k)));return{exists:!!Object.keys(l).length,data:()=>({limits:l}),metadata:meta(),sig:l}})};limits.update=limits.set;
+const limits={async set(d){if(d.cycle)await write('l/cycle',d.cycle);for(const m in d.limits||{})await write('l/'+m,d.limits[m])},onSnapshot:f=>sub(f,()=>{const l=Object.fromEntries(Object.entries(view.l).filter(([k])=>/^\d{4}-\d\d$/.test(k))),c=view.l.cycle;return{exists:!!(c||Object.keys(l).length),data:()=>({limits:l,cycle:c}),metadata:meta(),sig:[l,c]}})};limits.update=limits.set;
 // a short recording, split into pieces small enough for the database rules
 window.DKvoice={get(){const m=view.l.voice;if(!m?.n)return null;let d='';for(let i=0;i<m.n;i++){const c=view.l['voice'+i];if(c?.id!==m.id)return null;d+=c.d}return{id:m.id,type:m.type,data:d}},
   async set(d,type){const old=view.l.voice?.n||0,n=d?Math.ceil(d.length/2880):0,id=mint().slice(0,8);if(n>40)throw{size:true};

@@ -45,7 +45,7 @@ function draw(){$('ovib').setAttribute('aria-checked',S.vib);$('ovib').textConte
   const has=!!window.DKvoice?.get();$('vplay').hidden=$('vdel').hidden=!has;if(!rec)$('vrec').textContent=has?'Record again':'Record';}
 addEventListener('DOMContentLoaded',()=>{
   $('oscreams').append(...NAMES.map((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.n=i;b.setAttribute('role','radio');b.onclick=()=>{S.pick=i;keep();draw();scream()};return b}));
-  $('opts').onclick=()=>{draw();tell(DKvoice?.get()?'Your recording plays when the money drops below 25%.':'Record up to '+LIMIT+' seconds. It plays when the money drops below 25%, on both phones.');$('options').showModal()};
+  $('opts').onclick=()=>{draw();tell(window.DKvoice?.get()?'Your recording plays when the money drops below 25%.':'Record up to '+LIMIT+' seconds. It plays when the money drops below 25%, on both phones.');$('options').showModal()};
   $('oclose').onclick=()=>$('options').close();$('options').addEventListener('close',stopRec);
   $('options').onclick=e=>{if(e.target===$('options'))$('options').close()};
   $('ovib').onclick=()=>{S.vib=!S.vib;keep();draw();buzz()};
@@ -56,5 +56,6 @@ addEventListener('DOMContentLoaded',()=>{
   // the Android app has no microphone, so recording happens in the phone's browser and syncs back
   if(window.Phone){$('vrec').hidden=$('vfile').hidden=true;$('vweb').hidden=false;$('vweb').onclick=()=>{$('vweb').href=DKvoice.link()}}
   if(!navigator.vibrate)$('ovibrow').hidden=true;
+  if(!window.DKvoice)$('vsay').parentNode.hidden=true;
   window.DKvoice?.onchange(()=>{if($('options').open)draw()});draw()});
 })();
