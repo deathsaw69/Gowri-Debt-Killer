@@ -40,7 +40,7 @@ async function fromFile(f){if(!f)return;try{const b=await ctx().decodeAudioData(
 
 /* the options screen */
 const pct=n=>n?n+'%':'Off';
-function draw(){$('ovib').setAttribute('aria-checked',S.vib);$('ovib').textContent=S.vib?'On':'Off';for(const k of['music','scream']){$('o'+k).value=S[k];$('o'+k+'v').textContent=pct(S[k])}
+function draw(){$('ovib').setAttribute('aria-checked',S.vib);for(const k of['music','scream']){$('o'+k).value=S[k];$('o'+k+'v').textContent=pct(S[k])}
   for(const b of $('oscreams').children)b.setAttribute('aria-checked',b.dataset.n==S.pick);
   const has=!!window.DKvoice?.get();$('vplay').hidden=$('vdel').hidden=!has;if(!rec)$('vrec').textContent=has?'Record again':'Record';}
 addEventListener('DOMContentLoaded',()=>{
