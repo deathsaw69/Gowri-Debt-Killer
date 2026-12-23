@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:dark;--bg:#150709;--card:#24090e;--line:#43191e;--ink:#f8e9e7;--soft:#c79f9f;--pale:#fff3ec; /* surfaces and words */
---main:#b3101c;--press:#7a0811;--on:#fff3ec;--hot:#ff7a7f;--bad:#ff7a7f;--mark:#d91e2b;--nick:#b3101c;--grey:#8d7b7c;--lit:#e0202d;--off:#5b4446;--veil:#080203d9; /* buttons, links, warnings, charts, switches */
+--main:#b3101c;--press:#7a0811;--on:#fff3ec;--hot:#ff7a7f;--bad:#ff7a7f;--mark:#d91e2b;--nick:#b3101c;--grey:#8d7b7c;--lit:#e0202d;--off:#5b4446;/* buttons, links, warnings, charts, switches */
 --s4:#35b24a;--s3:#a5cb3d;--s2:#f7922b;--s1:#ee4148;--s0:#c9cfd1; /* money left: over 75%, over 50%, over 25%, under 25%, no limit yet */
 --title:400 40px/1 Creepster,Impact,fantasy;--shout:400 clamp(36px,10vw,54px)/1.04 Creepster,Impact,fantasy}
 *{box-sizing:border-box;min-width:0}
@@ -204,7 +204,7 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 <dialog id="guilt" aria-labelledby="gt"><svg viewBox="0 0 700 62" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0H700V4H658.0Q648.0 4 648.0 16V48.0A8.0 8.0 0 0 1 632.0 48.0V16Q632.0 4 622.0 4H574.5Q564.5 4 564.5 16V21.5A4.5 4.5 0 0 1 555.5 21.5V16Q555.5 4 545.5 4H517.0Q507.0 4 507.0 16V41.0A7.0 7.0 0 0 1 493.0 41.0V16Q493.0 4 483.0 4H412.5Q402.5 4 402.5 16V25.5A4.5 4.5 0 0 1 393.5 25.5V16Q393.5 4 383.5 4H371.0Q361.0 4 361.0 16V51.0A9.0 9.0 0 0 1 343.0 51.0V16Q343.0 4 333.0 4H316.0Q306.0 4 306.0 16V34.0A6.0 6.0 0 0 1 294.0 34.0V16Q294.0 4 284.0 4H210.5Q200.5 4 200.5 16V23.5A4.5 4.5 0 0 1 191.5 23.5V16Q191.5 4 181.5 4H168.0Q158.0 4 158.0 16V46.0A8.0 8.0 0 0 1 142.0 46.0V16Q142.0 4 132.0 4H75.0Q65.0 4 65.0 16V25.0A5.0 5.0 0 0 1 55.0 25.0V16Q55.0 4 45.0 4H0Z"/></svg><button id="gx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button><div><p id="gp"></p><p id="gt"></p></div></dialog>
 <style>
 #options{width:min(100% - 24px,480px);max-height:min(88dvh,760px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:20px 20px 26px;overflow-y:auto;overscroll-behavior:contain}
-#options::backdrop{background:var(--veil)}
+#options::backdrop{background:#080203d9}
 #options header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#options h2{font:var(--title);margin:0}
 #options section{padding:16px 0;border-top:1px solid var(--line)}#options h3{font-size:18px;margin:0;line-height:1.2}
 .or{display:flex;justify-content:space-between;align-items:center;gap:12px}.or b{font-variant-numeric:tabular-nums}
@@ -219,7 +219,7 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 </style>
 <style>
 #limits{width:min(100% - 24px,460px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px 20px}
-#limits::backdrop{background:var(--veil)}
+#limits::backdrop{background:#080203d9}
 #limits h2{font:var(--title);margin:0 0 14px;outline:0}
 #limits label{display:block;font-weight:600}#limit{margin-top:6px;font-size:24px;font-weight:700;min-height:56px}
 #cyc{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
