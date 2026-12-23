@@ -1,5 +1,5 @@
 // Opens without internet: newest version when online, last saved copy when not.
-const C='dk-5',B='dk-big-1',V=['audio/night.mp3','audio/scream1.mp3','audio/scream2.mp3','audio/scream3.mp3','audio/scream4.mp3','audio/scream5.mp3','vendor/tesseract.min.js','vendor/worker.min.js','vendor/tesseract-core-simd-lstm.wasm.js','vendor/eng.traineddata.gz'],F=['./','config.js','sync.js','ocr.js','audio.js','fonts.css','manifest.webmanifest','icon-192.png'];
+const C='dk-6',B='dk-big-1',V=['audio/night.mp3','audio/scream1.mp3','audio/scream2.mp3','audio/scream3.mp3','audio/scream4.mp3','audio/scream5.mp3','vendor/tesseract.min.js','vendor/worker.min.js','vendor/tesseract-core-simd-lstm.wasm.js','vendor/eng.traineddata.gz'],F=['./','config.js','sync.js','ocr.js','audio.js','fonts.css','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>caches.open(B)).then(c=>Promise.all(V.map(u=>c.match(u).then(h=>h||c.add(u)))).catch(()=>{})).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dk-')&&x!==C&&x!==B).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
