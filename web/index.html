@@ -107,7 +107,7 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .draft .say{margin:12px 0 0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 @media(max-width:600px){.add button{font-size:17px;padding-inline:12px}#opts{font-size:13px;padding-inline:9px}
 /* out of the way of the keyboard; it comes back a moment late so it never slides under a finger that is tapping a card's button */
-.add{transition:visibility 0s .4s}body:has(.draft:focus-within) .add{visibility:hidden;transition:none}.draft .row .go{flex:1;min-height:52px}.item button{min-height:48px}}
+.add{transition:visibility 0s .4s}body:has(.draft:focus-within) .add,body:has(.draft:focus-within) #toast{visibility:hidden;transition:none}.draft .row .go{flex:1;min-height:52px}.item button{min-height:48px}}
 </style>
 <section aria-label="Add an expense">
   <div class="add" id="add"><button class="go" id="up" type="button">Upload screenshot</button><button id="hand" type="button">Type it in</button><button id="opts" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h4M13 17h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Options</button></div>
@@ -165,8 +165,8 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--line)}
 .item span{overflow-wrap:anywhere;font-weight:600}.item small{font-size:15px;color:var(--soft);align-self:center;overflow-wrap:anywhere}
 .item div{display:flex;justify-content:flex-end;margin-right:-10px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 18px;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:600}
-#toast button{background:none;border:0;color:inherit;text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 18px;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:600;pointer-events:none} /* a tap on it reaches the button underneath */
+#toast button{pointer-events:auto;background:none;border:0;color:inherit;text-decoration:underline}
 </style>
 <div class="two" id="two" hidden>
   <section>
