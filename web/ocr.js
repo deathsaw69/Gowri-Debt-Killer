@@ -87,9 +87,16 @@ async function read(file,now=new Date()){
   payee=nice(payee);
   let note='';const done=lines.findIndex(l=>/\bcompleted\b/i.test(l.t)), to=lines.findIndex(l=>/^to\b/i.test(l.t));
   if(done>0&&to>=0&&done>to){const c=lines.slice(to+1,done).map(l=>clean(l.t)).filter(t=>/[a-z]{3}/i.test(t)&&!/@|^\+?\d|banking name|pay again|\d{4,}/i.test(t));note=c.pop()||''}
-  if(!note&&(m=text.match(/^(?:message|note|remarks?|purpose|paid for)\s*:?\s*(.{2,60})$/im)))note=clean(m[1]);
+  // a label and its value: "Notes: dinner" is "dinner", also when the value sits on the next line
+  const LABEL=/^\W*(?:messages?|notes?|remarks?|comments?|descriptions?|narration|purpose|reason|paid for|payment for)\b\s*[:;.\-\u2013]*\s*/i, FIELD=/^\W*(transaction|txn|upi|utr|ref|order|paid|from|to|date|time|status|bank|account|a\/c|amount|total|payment|share|repeat|done|view|need|help|contact|powered|add|edit)\b|@|\d{6,}|generated|signature|do not share/i;
+  if(!note)lines.some((l,i)=>{if(!LABEL.test(l.t))return;let v=l.t.replace(LABEL,'');if(!/[a-z\d\u0900-\u0d7f]/i.test(v))v=lines[i+1]?.t||'';if(!FIELD.test(v)&&clean(v).length>1)note=clean(v).slice(0,60);return note});
+  else{const i=note.indexOf(':');if(i>=0&&/[a-z\u0900-\u0d7f]{2}/i.test(note.slice(i+1)))note=clean(note.slice(i+1))}
   if(!payee&&!note)for(const l of lines.slice(0,8)){const t=clean(l.t);if(window.guessCat?.(t)&&t.length<40){payee=t;break}}
   const g=window.guessCat||(()=>'' ), cat=g(note)||g(payee);
-  return{date:findDate(all,now),amount,currency:'INR',payee:payee||null,reason:note||(g(payee)?payee:null),category:cat||null}}
+  const F=.8*img.width/img.height, near=(t,v)=>v&&t.toLowerCase().includes(v.toLowerCase().slice(0,12)), hits=[];
+  for(const[d,h]of[[A,full.height],[B,small.height]])for(const l of d.lines){const t=l.text,k=[amount&&t.replace(/[^\d.]/g,'').includes(String(amount))&&'a',near(t,note)&&'n',near(t,payee)&&'p',findDate(t,now)&&'d'].filter(Boolean);if(k.length)hits.push({a:l.bbox.y0/h,b:l.bbox.y1/h,k})}
+  let top=0,end=Math.min(1,F),won=0;for(const h of hits){const x=hits.filter(o=>o.a>=h.a&&o.b<=h.a+F), n=[...new Set(x.flatMap(o=>o.k))].reduce((n,k)=>n+({a:3,n:3,p:2,d:1})[k],0);if(n>won||n===won&&h.a<top){won=n;top=h.a;end=Math.max(h.b,...x.map(o=>o.b))}}
+  if(won){const u=img.width/img.height;top=Math.max(0,top-.05*u);end=Math.min(1,Math.max(end+.05*u,top+.36*u));for(const l of A.lines){const a=l.bbox.y0/full.height,b=l.bbox.y1/full.height;if(a<top&&b>top)top=Math.max(0,a-.02*u);if(a<end&&b>end)end=Math.min(1,b+.02*u)}} // never slice through a line of text
+  return{at:[top,end],date:findDate(all,now),amount,currency:'INR',payee:payee||null,reason:note||(g(payee)?payee:null),category:cat||null}}
 window.DKread=read;window.DKwarm=()=>load().catch(()=>{});
 })();

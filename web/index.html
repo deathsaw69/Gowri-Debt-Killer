@@ -100,6 +100,10 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .over .add .go{outline:3px dashed var(--hot);outline-offset:4px}
 .say{margin-top:12px;color:var(--soft)}#say:empty{margin:0}.say.bad{color:var(--bad);font-weight:600}
 .draft{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+/* the part of the screenshot a payment was read from */
+.shot{display:block;width:100%;max-width:360px;min-height:0;padding:0;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);color:var(--hot);font-size:15px}
+.shot i{position:relative;display:block;overflow:hidden}.shot img{position:absolute;left:0;top:0;display:block;width:100%;height:auto}
+.shot span{display:block;padding:11px;border-top:1px solid var(--line);line-height:1.2}
 .draft h3{margin:0 0 12px;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .f label{font-weight:600;font-size:15px;display:grid;gap:4px;align-content:start}.f .w{grid-column:1/-1}
@@ -121,9 +125,12 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .two{display:grid;gap:34px;margin:4px 0 0}
 @media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.ch h2{margin:0}
-#tabs{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card);flex:none}
-#tabs button{width:clamp(38px,11.4vw,46px);min-height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--soft);display:grid;place-items:center}
-#tabs [aria-selected=true]{background:var(--main);color:var(--on)}
+/* a row of choices with one lit knob that slides to the chosen one; the knob carries its own copy of the labels, so they change colour exactly at its edge */
+.seg{--at:0;--step:calc(var(--w) + 2px);position:relative;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card);flex:none}
+.seg button,.seg b{width:var(--w);min-height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--soft);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;flex:none}
+.knob{position:absolute;left:2px;top:2px;width:var(--w);height:44px;font-style:normal;border-radius:8px;overflow:hidden;background:var(--main);outline:2px solid transparent;outline-offset:-2px;pointer-events:none;transform:translateX(calc(var(--at)*var(--step)))}
+.knob span{display:flex;gap:2px;transform:translateX(calc(var(--at)*-1*var(--step)))}.knob b{color:var(--on)}
+#tabs{--w:clamp(38px,11.4vw,46px)}
 #tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #views{display:flex;align-items:flex-start;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #views::-webkit-scrollbar{display:none}
@@ -160,6 +167,10 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .exp h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 3px}
 .exp h2 svg{width:28px;height:28px;fill:none;stroke:var(--hot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .exp[open] h2 svg{transform:rotate(180deg)}
+.sorts{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 16px 14px;color:var(--soft);font-weight:500}
+#by{--w:clamp(66px,20vw,80px)}#by .knob,#by .knob span{transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+#by svg{width:15px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}#by.up svg{transform:rotate(180deg)}
+#all{display:flex;align-items:center;gap:8px;margin:-6px 6px 6px}#all svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--soft);line-height:1.3}.sum b{color:var(--ink);font-size:19px}
 #list{padding:0 16px 4px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -171,7 +182,7 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 <div class="two" id="two" hidden>
   <section>
     <div class="ch"><h2>Categories</h2>
-      <div id="tabs" role="tablist" aria-label="Ways to see your spending">
+      <div class="seg" id="tabs" role="tablist" aria-label="Ways to see your spending">
         <button type="button" role="tab" aria-controls="cats" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg></button>
         <button type="button" role="tab" aria-controls="vbar" aria-label="Bar graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 20v-9M12 20V4M18.500 20v-6"/></svg></button>
         <button type="button" role="tab" aria-controls="vpie" aria-label="Pie chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 13.500A8.700 8.700 0 1 1 10.500 3.600V13.500Z"/><path d="M14.500 3.300A8.700 8.700 0 0 1 20.700 9.500H14.500Z"/></svg></button>
@@ -179,10 +190,12 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
       </div></div>
     <div id="views"><div id="cats" role="tabpanel" aria-label="List"></div><div id="vbar" role="tabpanel" aria-label="Bar graph"></div><div id="vpie" role="tabpanel" aria-label="Pie chart"></div><div id="vday" role="tabpanel" aria-label="Line graph, spending per day"></div></div>
   </section>
-  <details class="exp"><summary><h2>Expenses<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></h2>
+  <details class="exp" id="exp"><summary><h2><span id="xh">Expenses</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></h2>
     <span class="sum">Total expenses<b id="xn"></b></span>
     <span class="sum">Total spent<b id="xs"></b></span>
     <span class="sum"><span id="xd">Average per day</span><b id="xa"></b></span></summary>
+    <button class="bare" id="all" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 2.500l11 11M13.500 2.500l-11 11"/></svg>Show all expenses</button>
+    <div class="sorts"><span id="order" role="status"></span><div class="seg" id="by" role="group" aria-label="Arrange by"><button type="button">Date</button><button type="button">Price</button></div></div>
     <div id="list"></div></details>
 </div>
 <div class="foot"><button id="dkopen" type="button" hidden>Share budget</button></div>
@@ -200,6 +213,13 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 #gx:hover{background:#fff}#guilt #gx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
 @keyframes lunge{from{transform:scale(.3);opacity:0}}
 @keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+</style>
+<dialog id="whole" aria-label="Full screenshot"><img id="wimg" alt="The screenshot you uploaded"><button id="wx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></dialog>
+<style>
+#whole{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+#whole img{display:block;margin:0 auto;max-width:100%;max-height:100vh;max-height:100dvh}#whole .long{width:min(100%,560px);max-height:none}#whole .wide{max-width:none;height:70vh}
+#wx{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));width:52px;height:52px;padding:0;border-radius:50%;background:var(--bg);border:2px solid var(--main);color:var(--hot);display:grid;place-items:center}
+#wx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
 </style>
 <dialog id="guilt" aria-labelledby="gt"><svg viewBox="0 0 700 62" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0H700V4H658.0Q648.0 4 648.0 16V48.0A8.0 8.0 0 0 1 632.0 48.0V16Q632.0 4 622.0 4H574.5Q564.5 4 564.5 16V21.5A4.5 4.5 0 0 1 555.5 21.5V16Q555.5 4 545.5 4H517.0Q507.0 4 507.0 16V41.0A7.0 7.0 0 0 1 493.0 41.0V16Q493.0 4 483.0 4H412.5Q402.5 4 402.5 16V25.5A4.5 4.5 0 0 1 393.5 25.5V16Q393.5 4 383.5 4H371.0Q361.0 4 361.0 16V51.0A9.0 9.0 0 0 1 343.0 51.0V16Q343.0 4 333.0 4H316.0Q306.0 4 306.0 16V34.0A6.0 6.0 0 0 1 294.0 34.0V16Q294.0 4 284.0 4H210.5Q200.5 4 200.5 16V23.5A4.5 4.5 0 0 1 191.5 23.5V16Q191.5 4 181.5 4H168.0Q158.0 4 158.0 16V46.0A8.0 8.0 0 0 1 142.0 46.0V16Q142.0 4 132.0 4H75.0Q65.0 4 65.0 16V25.0A5.0 5.0 0 0 1 55.0 25.0V16Q55.0 4 45.0 4H0Z"/></svg><button id="gx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button><div><p id="gp"></p><p id="gt"></p></div></dialog>
 <style>
@@ -297,9 +317,11 @@ const inr={format:n=>{const v=Math.round(n*100)/100;return v.toLocaleString('en-
 const rs=n=>'₹'+inr.format(n);
 const num=v=>{const s=String(v??'').replace(/[₹,\s]|rs\.?|inr/gi,'');return /^\d*\.?\d+$|^\d+\.$/.test(s)?Math.round(parseFloat(s)*100)/100:NaN};
 const mk=(t,a={},...k)=>{const e=document.createElement(t);for(const p in a)p in e?e[p]=a[p]:e.setAttribute(p,a[p]);e.append(...k);return e};
+const NS='http://www.w3.org/2000/svg', sv=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const p in a)e.setAttribute(p,a[p]);e.append(...k);return e};
 const uidd=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 let limits={}, items=[], ready=false, saved=false, drafts=[], sample=null, sampleKnown=false, ctl=null;
+let only=null, shown=[], span_=1, marks=[]; // the category picked on a chart, this cycle's expenses, the days they cover, and how each chart shows the pick
 let col=null, setDoc=null, hasSettings=false, setKnown=false, listKnown=false;
 
 /* the limit set for a cycle carries forward until it is changed */
@@ -321,18 +343,36 @@ function render(){
   $('two').hidden=!list.length;
   /* days so far: up to today in the current cycle, every day in a finished one */
   const t=today(), z=iso(to), late=list[0]?.date||'', end=t<iso(from)||t>z?z:late>t?late:t, days=gap(from,end)+1;
-  $('xn').textContent=list.length;$('xs').textContent=rs(spent);$('xa').textContent=rs(Math.round(spent/days));
   $('xd').textContent='Average per day, '+days+(days===1?' day':' days')+(end===z?'':' so far');
-  $('list').replaceChildren(...list.map(e=>mk('div',{className:'item'},
+  if(only&&!list.some(e=>only.includes(e.category)))only=null;
+  shown=list;span_=days;if(list.length)charts(list,spent,from,end,gap(from,z)+1);listing();
+}
+
+/* the expenses at the bottom: all of them or only the picked category, in the chosen order */
+let order={by:'date',up:false};try{const o=JSON.parse(localStorage.getItem('dk.order'));if(o&&['date','price'].includes(o.by))order={by:o.by,up:!!o.up}}catch{}
+const label=names=>names.length>1?'Everything else':tag(names[0]);
+function listing(){
+  const l=only?shown.filter(e=>only.includes(e.category)):[...shown], sum=l.reduce((s,e)=>s+e.amount,0), way=order.up?1:-1;
+  if(order.by==='price')l.sort((a,b)=>(a.amount-b.amount)*way);else if(order.up)l.reverse(); // they arrive newest first
+  $('xh').textContent=only?label(only):'Expenses';$('all').hidden=!only;
+  $('xn').textContent=l.length;$('xs').textContent=rs(sum);$('xa').textContent=rs(Math.round(sum/span_));
+  const price=order.by==='price', word=price?(order.up?'Lowest first':'Highest first'):order.up?'Oldest first':'Newest first';$('order').textContent=word;
+  $('by').style.setProperty('--at',price?1:0);$('by').classList.toggle('up',order.up);
+  sorts.forEach((b,i)=>{const on=price===!!i;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',b.textContent+(on?', '+word.toLowerCase()+'. Press again to turn it round':''))});
+  $('list').replaceChildren(...l.map(e=>mk('div',{className:'item'},
     mk('span',{textContent:e.reason}),mk('b',{textContent:rs(e.amount)}),
     mk('small',{textContent:[dm(day(e.date)),tag(e.category),e.payee].filter(Boolean).join(' · ')}),
     mk('div',{},mk('button',{type:'button',className:'bare',textContent:'Edit','aria-label':'Edit '+e.reason,onclick:()=>edit(e)}),mk('button',{type:'button',className:'bare',textContent:'Delete','aria-label':'Delete '+e.reason,onclick:()=>kill(e)})))));
-  if(list.length)charts(list,spent,from,end,gap(from,z)+1);
 }
+/* picking the lit category again, or "Show all", brings everything back */
+const choose=names=>{only=names&&only?.join()!==names.join()?names:null;marks.forEach(f=>f());listing();if(only)$('exp').open=true};
+$('all').onclick=()=>choose(null);
+const knob=(box,faces)=>box.append(mk('i',{className:'knob','aria-hidden':'true'},mk('span',{},...faces.map(f=>mk('b',{},...f)))));
+const sorts=[...$('by').children];knob($('by'),sorts.map(b=>[b.textContent,sv('svg',{viewBox:'0 0 15 18'},sv('path',{d:'M7.5 2.500v13M2.500 10.500l5 5 5-5'}))]));
+sorts.forEach((b,i)=>b.onclick=()=>{const by=i?'price':'date';order={by,up:order.by===by&&!order.up};try{localStorage.setItem('dk.order',JSON.stringify(order))}catch{}listing()});
 
 /* Categories: one cycle, four ways to see it */
 const gap=(from,s)=>Math.round((day(s)-from)/864e5);
-const NS='http://www.w3.org/2000/svg', sv=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const p in a)e.setAttribute(p,a[p]);e.append(...k);return e};
 const short=n=>{const f=x=>String(+x.toFixed(1));return'₹'+(n<1e3?Math.round(n):n<1e5?f(n/1e3)+'k':n<1e7?f(n/1e5)+'L':f(n/1e7)+'Cr')};
 const ticks=v=>{v=Math.max(4,v);const p=10**Math.floor(Math.log10(v/2)),s=[1,2,2.5,5,10].map(k=>k*p).find(s=>v/s<=4),n=Math.ceil(v/s-1e-9);return Array.from({length:n+1},(_,i)=>i*s)};
 const head=()=>{const p=mk('p',{className:'read'});p.show=(v,t)=>p.replaceChildren(mk('b',{textContent:v}),' ',mk('span',{textContent:t}));return p};
@@ -343,28 +383,29 @@ function paint(names){const used=new Set,out={};for(const own of[true,false])for
 let line=()=>{};
 function charts(list,spent,from,end,total){
   const by={};for(const e of list)by[e.category]=(by[e.category]||0)+e.amount;
-  const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]), max=cs[0][1];
+  const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]), max=cs[0][1], worth=names=>names.reduce((n,c)=>n+(by[c]||0),0);marks=[];
   /* 1. the list */
   $('cats').replaceChildren(...cs.map(([c,v])=>{const i=mk('i');i.style.width=v/max*100+'%';return mk('div',{className:'cat'},mk('span',{textContent:tag(c)}),mk('b',{textContent:rs(v)}),i)}));
   /* 2. the bar graph: few enough bars carry their own amounts, more get an axis */
   {const few=cs.length<=5, tk=few?[0,max]:ticks(max), top=tk.at(-1), h=head();
-    const pick=(i,on=true)=>{h.show(rs(cs[i][1]),tag(cs[i][0]));cols.forEach((c,k)=>c.classList.toggle('dim',on&&k!==i))};
-    const cols=cs.map(([c,v],i)=>{const bar=mk('i',{},...(few?[mk('b',{textContent:short(v)})]:[]));bar.style.height=v/top*164+'px';
-      return mk('button',{type:'button',className:'col','aria-label':c+', '+rs(v),onclick:()=>pick(i),onpointerenter:e=>e.pointerType==='mouse'&&pick(i),onpointerleave:e=>e.pointerType==='mouse'&&pick(0,false)},mk('span',{className:'well'},bar),mk('span',{className:'em',textContent:EMOJI[c]}),...(cs.length<=4?[mk('small',{textContent:c})]:[]))});
+    const look=p=>{const t=p||only, u=t||[cs[0][0]];h.show(rs(worth(u)),label(u));cols.forEach((c,k)=>{c.classList.toggle('dim',!!t&&!t.includes(cs[k][0]));c.setAttribute('aria-pressed',!!only?.includes(cs[k][0]))})};
+    const cols=cs.map(([c,v])=>{const bar=mk('i',{},...(few?[mk('b',{textContent:short(v)})]:[]));bar.style.height=v/top*164+'px';
+      return mk('button',{type:'button',className:'col','aria-label':c+', '+rs(v),onclick:()=>choose([c]),onpointerenter:e=>e.pointerType==='mouse'&&look([c]),onpointerleave:e=>e.pointerType==='mouse'&&look()},mk('span',{className:'well'},bar),mk('span',{className:'em',textContent:EMOJI[c]}),...(cs.length<=4?[mk('small',{textContent:c})]:[]))});
     const lines=mk('div',{className:'lines'},...(few?[0]:tk).map(t=>{const u=mk('u',{},...(few?[]:[mk('span',{textContent:short(t)})]));u.style.bottom=t/top*100+'%';return u}));
     const box=mk('div',{className:'cols'},lines,...cols);if(!few)box.style.setProperty('--axis','46px');box.classList.toggle('many',cs.length>8);
-    pick(0,false);$('vbar').replaceChildren(h,box)}
+    marks.push(look);$('vbar').replaceChildren(h,box)}
   /* 3. the pie chart: past seven slices, the smallest share one */
   {const big=cs.length<=7?cs:cs.filter(([c])=>c!=='Other').slice(0,6), rest=spent-big.reduce((s,x)=>s+x[1],0), col=paint(big.map(x=>x[0])), h=head();
-    const parts=cs.length<=7?big:[...big,['Everything else',rest]];
+    const parts=big.map(([c,v])=>[c,v,[c]]);if(cs.length>7)parts.push(['Everything else',rest,cs.map(x=>x[0]).filter(c=>!big.some(x=>x[0]===c))]);
     const pc=v=>{const p=v/spent*100;return p<1?'<1%':Math.round(p)+'%'};
-    const pick=(i,on=true)=>{h.show(pc(parts[i][1]),tag(parts[i][0])+', '+rs(parts[i][1]));[slices,legs].forEach(g=>g.forEach((x,k)=>x.classList.toggle('dim',on&&k!==i)))};
-    const hover=i=>({onpointerenter:e=>e.pointerType==='mouse'&&pick(i),onpointerleave:e=>e.pointerType==='mouse'&&pick(0,false),onclick:()=>pick(i)});
+    const look=p=>{const t=p||only, i=t?parts.findIndex(x=>t.every(c=>x[2].includes(c))):-1, u=t||parts[0][2];h.show(pc(worth(u)),label(u)+', '+rs(worth(u)));
+      [slices,legs].forEach(g=>g.forEach((x,k)=>x.classList.toggle('dim',!!t&&k!==i)));legs.forEach((x,k)=>x.setAttribute('aria-pressed',only?.join()===parts[k][2].join()))};
+    const hover=i=>({onpointerenter:e=>e.pointerType==='mouse'&&look(parts[i][2]),onpointerleave:e=>e.pointerType==='mouse'&&look(),onclick:()=>choose(parts[i][2])});
     let a=0;const at=(t,r)=>(Math.sin(t)*r).toFixed(2)+' '+(-Math.cos(t)*r).toFixed(2), pie=sv('svg',{viewBox:'-100 -100 200 200',role:'img','aria-label':'Pie chart. '+parts.map(([c,v])=>c+' '+pc(v)).join(', ')});
     const slices=parts.map(([c,v],i)=>{const w=v/spent*2*Math.PI, z=a+w, g=sv('g',{},parts.length===1?sv('circle',{r:97,fill:col[c]||GREY}):sv('path',{d:`M0 0L${at(a,97)}A97 97 0 ${w>Math.PI?1:0} 1 ${at(z,97)}Z`,fill:col[c]||GREY}));
       a=z;return Object.assign(g,hover(i))});
     const legs=parts.map(([c,v],i)=>{const k=mk('i');k.style.background=col[c]||GREY;return mk('button',{type:'button',className:'leg',...hover(i)},k,mk('span',{textContent:tag(c)}),mk('b',{textContent:pc(v)}))});
-    pie.append(...slices);pick(0,false);$('vpie').replaceChildren(h,mk('div',{className:'pie'},pie,mk('div',{},...legs)))}
+    pie.append(...slices);marks.push(look);$('vpie').replaceChildren(h,mk('div',{className:'pie'},pie,mk('div',{},...legs)))}
   /* 4. the line graph: what each day cost, stopping at today */
   line=()=>{const W=$('vday').clientWidth-4;if(W<80)return;
     const n=gap(from,end)+1, per=Array(n).fill(0);for(const e of list)per[gap(from,e.date)]+=e.amount;
@@ -387,15 +428,17 @@ function charts(list,spent,from,end,total){
     svg.onpointerup=()=>held=false;svg.onpointercancel=()=>{held=false;pick(was)}; // cancelled: the finger was scrolling the page
     svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();pick(Math.max(0,Math.min(n-1,sel+k)))}};
     pick(hi);$('vday').replaceChildren(h,svg)};
-  line();fit();
+  marks.forEach(f=>f());line();fit();
 }
 /* swiping between them: a sideways scroller that is always as tall as the view on screen */
-const V=$('views'), panes=[...V.children], tabs=[...$('tabs').children];let view=0, wide=0;
+const V=$('views'), panes=[...V.children], tabs=[...$('tabs').children];let view=0, wide=0;knob($('tabs'),tabs.map(t=>[t.firstElementChild.cloneNode(true)]));
 try{view=Math.max(0,Math.min(3,+localStorage.getItem('dk.view')||0))}catch{}
-function mark(){tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===view);t.tabIndex=i===view?0:-1});panes.forEach((p,i)=>p.inert=i!==view)}
-function fit(){const w=V.clientWidth;if(!w)return;const p=Math.max(0,Math.min(3,V.scrollLeft/w)), i=Math.floor(p), a=panes[i].offsetHeight, b=panes[Math.min(3,i+1)].offsetHeight;V.style.height=Math.ceil(a+(b-a)*(p-i))+'px'}
-const go=(i,how)=>{view=Math.max(0,Math.min(3,i));mark();V.scrollTo({left:view*V.clientWidth,behavior:how||(matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth')})};
-let still;V.addEventListener('scroll',()=>{fit();const i=Math.round(V.scrollLeft/(V.clientWidth||1));clearTimeout(still);still=setTimeout(()=>{if(i!==view){view=i;mark()}try{localStorage.setItem('dk.view',view)}catch{}},90)},{passive:true});
+function mark(){tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===view);t.tabIndex=i===view?0:-1});panes.forEach((p,i)=>p.inert=i!==view);if(only&&view%3===0)choose(null)} // the list and the line graph have nothing picked
+function fit(){const w=V.clientWidth;if(!w)return;const p=Math.max(0,Math.min(3,V.scrollLeft/w)), i=Math.floor(p), a=panes[i].offsetHeight, b=panes[Math.min(3,i+1)].offsetHeight;V.style.height=Math.ceil(a+(b-a)*(p-i))+'px';$('tabs').style.setProperty('--at',p.toFixed(3))}
+const go=(i,how)=>{view=Math.max(0,Math.min(3,i));mark();V.style.scrollSnapType='none';settle();V.scrollTo({left:view*V.clientWidth,behavior:how||(matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth')})};
+/* snapping is off while a tapped view slides in: older browsers would cut the slide short */
+let still;const settle=()=>{clearTimeout(still);still=setTimeout(()=>{V.style.scrollSnapType='';const i=Math.round(V.scrollLeft/(V.clientWidth||1));if(i!==view){view=i;mark()}try{localStorage.setItem('dk.view',view)}catch{}},120)};
+V.addEventListener('scroll',()=>{fit();settle()},{passive:true});
 tabs.forEach((t,i)=>{t.onclick=()=>go(i);t.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(view+k);tabs[view].focus()}}});
 const viewsRO=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=V.clientWidth;if(w&&w!==wide){wide=w;line();go(view,'instant')}fit()}));
 viewsRO.observe(V);panes.forEach(p=>viewsRO.observe(p));mark();
@@ -429,6 +472,10 @@ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 /* check-before-saving cards */
 const blank=o=>({id:uidd(),date:today(),amount:'',reason:'',category:'',payee:'',note:'',picked:false,...o});
 function edit(e){if(!drafts.some(d=>d.id===e.id))drafts.unshift({...blank(e),amount:String(e.amount),picked:true,old:true});cards();$('drafts').scrollIntoView({behavior:'smooth',block:'center'})}
+const drop=d=>{drafts=drafts.filter(x=>x!==d);if(d.shot)URL.revokeObjectURL(d.shot.url)};
+const whole=s=>{$('wimg').src=s.url;$('wimg').className=s.w>s.h*1.2?'wide':s.h>s.w*2.5?'long':'';$('whole').showModal();$('whole').scrollTop=0};
+$('whole').onclick=()=>$('whole').close();
+async function picture(f,at){if(!f)return null;try{const b=await createImageBitmap(f),w=b.width,h=b.height;b.close();return{url:URL.createObjectURL(f),w,h,at:at||[0,Math.min(1,.8*w/h)]}}catch{return null}}
 function cards(){
   $('drafts').replaceChildren(...drafts.map(d=>{
     const k=d.id, note=mk('p',{className:'say',role:'status'});
@@ -443,12 +490,13 @@ function cards(){
     re.oninput=()=>{d.reason=re.value;if(!d.picked){const g=guess(re.value);if(g||!d.read){d.category=g;opt.value=g}}marks()};
     opt.onchange=()=>{d.category=opt.value;d.picked=!!opt.value};
     const go=mk('button',{type:'submit',className:'go',textContent:d.old?'Save changes':'Record payment'});
-    const form=mk('form',{className:'draft',noValidate:true},mk('h3',{textContent:d.old?'Edit expense':d.read?'Is this right?':'New expense'}),mk('div',{className:'f'},lr,la,ld,wrap('Category',opt,'w')),note,mk('div',{className:'row'},go,mk('button',{type:'button',textContent:d.old?'Cancel':'Discard',onclick:()=>{drafts=drafts.filter(x=>x!==d);cards()}})));
+    const pic=[];if(d.shot){const{url,w,h,at:[a,b]}=d.shot, i=mk('img',{src:url,alt:''}), v=mk('i',{},i), e=mk('button',{type:'button',className:'shot',onclick:()=>whole(d.shot)},v,mk('span',{textContent:'See full screenshot'}));v.style.aspectRatio=w+'/'+Math.round((b-a)*h);i.style.transform='translateY('+(-a*100).toFixed(2)+'%)';pic.push(e)}
+    const form=mk('form',{className:'draft',noValidate:true},mk('h3',{textContent:d.old?'Edit expense':d.read?'Is this right?':'New expense'}),...pic,mk('div',{className:'f'},lr,la,ld,wrap('Category',opt,'w')),note,mk('div',{className:'row'},go,mk('button',{type:'button',textContent:d.old?'Cancel':'Discard',onclick:()=>{drop(d);cards()}})));
     form.onsubmit=async ev=>{ev.preventDefault();marks();const bad=form.querySelector('.need input');if(bad){bad.focus();return}
       if(!ready){say('Your budget is still opening. Try again in a moment.',1);return}
       go.disabled=true;go.textContent='Saving…';if(!d.old)shriek();
       try{const cat=d.category||await sort(d.reason);const e={id:d.id,date:d.date,amount:num(d.amount),reason:d.reason.trim(),category:cat,payee:d.payee||'',at:d.at||Date.now()};
-        const m=cycleOf(e.date), was=pctOf(m);await store.put(e);drafts=drafts.filter(x=>x!==d);form.remove();
+        const m=cycleOf(e.date), was=pctOf(m);await store.put(e);drop(d);form.remove();
         const now=pctOf(m,e);const hit=was==null?null:[25,50,75].find(t=>was>=t&&now<t);if(hit&&!d.old)guilt(hit,now);
         if(m!==cur()&&!drafts.length){month=m===cycleOf(today())?null:m;render()}
         say(saved?'':NOSAVE,!saved);if(!$('guilt').open)toast(rs(e.amount)+' recorded under '+tag(cat));
@@ -479,11 +527,12 @@ async function read(files){
     if(files.some(f=>!lim.mediaTypes.includes(f.type)))throw{code:'image_rejected'};
     const use=files.slice(0,lim.maxCount);
     const r=await sample.json(prompt(),{images:use,signal:ctl.signal,cache:false});
-    const got=(Array.isArray(r?.payments)?r.payments:[]).map(p=>{
+    const paid=Array.isArray(r?.payments)?r.payments:[], pics=await Promise.all(paid.map(p=>picture(p.file||use[(p.image||+(use.length===1))-1],p.at)));
+    const got=paid.map((p,i)=>{
       const cur=String(p.currency||'INR').toUpperCase().slice(0,3), a=num(p.amount), dated=okDate(String(p.date||'')), notes=[];
       if(!dated)notes.push('No date was visible, so this uses today.');
       if(cur!=='INR')notes.push('The screenshot says '+(a>0?inr.format(a):'')+' '+cur+'. Enter the amount in rupees.');
-      return blank({read:true,date:dated?p.date:today(),amount:cur==='INR'&&a>0?String(a):'',reason:p.reason?String(p.reason).slice(0,120):'',payee:p.payee?String(p.payee).slice(0,80):'',category:p.reason&&CATS.includes(p.category)?p.category:'',note:notes.join(' ')})});
+      return blank({shot:pics[i],read:true,date:dated?p.date:today(),amount:cur==='INR'&&a>0?String(a):'',reason:p.reason?String(p.reason).slice(0,120):'',payee:p.payee?String(p.payee).slice(0,80):'',category:p.reason&&CATS.includes(p.category)?p.category:'',note:notes.join(' ')})});
     drafts=[...got,...drafts];cards();
     const extra=files.length>use.length?' Only the first '+use.length+' screenshots were read.':'';
     if(got.length)say((got.length===1?'Found 1 payment.':'Found '+got.length+' payments.')+(got.length===1?' Check it, then record it.':' Check them, then record each one.')+extra);else say('No payment was found in that screenshot. Try another, or type it in.'+extra,1);
@@ -519,10 +568,10 @@ async function boot(){
   const check=()=>{if(setKnown&&listKnown){clearTimeout(slow);ready=true}render()};
   setDoc=db.doc(base+'/settings');col=db.collection(base+'/lists/expenses');
   setDoc.onSnapshot(s=>{if(s.exists){hasSettings=true;limits={...s.data().limits};cycle=s.data().cycle==='calendar'?'calendar':'pay'}if(s.exists||!s.metadata.fromCache)setKnown=true;check()},lost);
-  col.onSnapshot(s=>{items=s.docs.map(x=>({...x.data(),id:x.id})).filter(e=>okDate(String(e.date))&&typeof e.amount==='number').map(e=>({...e,reason:String(e.reason||''),category:CATS.includes(e.category)?e.category:'Other'}));if(!s.metadata.fromCache||s.size)listKnown=true;check()},lost);
+  col.onSnapshot(s=>{items=s.docs.map(x=>({...x.data(),id:x.id})).filter(e=>okDate(String(e.date))&&typeof e.amount==='number').map(e=>({...e,reason:String(e.reason||'').replace(/^s ?: *(?=\S)/i,''),category:CATS.includes(e.category)?e.category:'Other'}));if(!s.metadata.fromCache||s.size)listKnown=true;check()},lost);
 }
 const start=(d)=>{if(Array.isArray(d?.drafts))drafts=d.drafts;if(/^\d{4}-\d\d$/.test(d?.month||''))month=d.month;render();cards();boot()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({drafts,month}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({drafts:drafts.map(({shot,...d})=>d),month}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>

@@ -56,7 +56,7 @@ window.DKvoice={get(){const m=view.l.voice;if(!m?.n)return null;let d='';for(let
 const list={doc:i=>({set:d=>write('e/'+i,d),delete:()=>write('e/'+i,null)}),onSnapshot:f=>sub(f,()=>{const e=freeze(view.e),docs=Object.keys(e).map(k=>({id:k,data:()=>e[k]}));return{docs,size:docs.length,metadata:meta(),sig:e}})};
 const sample=async()=>({text:''});
 sample.limits=async()=>({images:{maxCount:10,mediaTypes:['image/png','image/jpeg','image/webp','image/gif','image/bmp']}});
-sample.json=async(p,o={})=>{if(!o.images)return{category:'Other'};const out=[];for(const f of o.images){if(o.signal?.aborted)throw{code:'cancelled'};const r=await DKread(f);if(r)out.push(r)}if(o.signal?.aborted)throw{code:'cancelled'};return{payments:out}};
+sample.json=async(p,o={})=>{if(!o.images)return{category:'Other'};const out=[];for(const f of o.images){if(o.signal?.aborted)throw{code:'cancelled'};const r=await DKread(f);if(r)out.push({...r,file:f})}if(o.signal?.aborted)throw{code:'cancelled'};return{payments:out}};
 let ready_;const ready=new Promise(r=>ready_=r);
 window.claude={use:async n=>{await ready;return({db:{doc:()=>limits,collection:()=>list},user:{id:async()=>'me'},sample})[n]??null}};
 
