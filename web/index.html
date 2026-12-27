@@ -18,7 +18,7 @@
 --title:400 40px/1 Creepster,Impact,fantasy;--shout:400 clamp(36px,10vw,54px)/1.04 Creepster,Impact,fantasy}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;display:flex;flex-direction:column;width:min(100% - 32px,860px);margin-inline:auto}button,input,select{touch-action:manipulation}html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;display:flex;flex-direction:column;width:min(100% - 32px,860px);margin-inline:auto}button,input,select{touch-action:manipulation}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 h2{font-size:23px;line-height:1.15;margin:0 0 14px}p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:600;cursor:pointer}
@@ -140,20 +140,17 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .cat i{grid-column:1/-1;height:12px;border-radius:0 7px 7px 0;background:var(--mark);min-width:6px}
 .read{line-height:1.25;min-height:32px;margin-bottom:10px}.read b{font-size:24px;margin-right:4px}.read span{color:var(--soft)}
 /* bar graph */
-.cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-left:var(--axis,0px)}
-.lines{position:absolute;inset:24px 0 auto var(--axis,0px);height:164px;pointer-events:none}
-.lines u{position:absolute;left:0;right:0;height:1px;background:var(--line)}
-.lines span{position:absolute;right:calc(100% + 7px);bottom:-.72em;font-size:13px;line-height:1.4;color:var(--soft);white-space:nowrap}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);container-type:inline-size;background:linear-gradient(var(--line),var(--line)) 0 187px/100% 1px no-repeat}
 .col{position:relative;display:grid;justify-items:center;align-content:start;min-height:0;padding:0;border:0;border-radius:6px;background:none;font-weight:500}
 .col .well{height:188px;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .col i{position:relative;width:min(24px,66%);min-height:3px;border-radius:4px 4px 0 0;background:var(--mark)}
-.col i b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:3px;font-size:14px;font-style:normal;line-height:1.3;white-space:nowrap}
-.col .em{font-size:20px;line-height:34px}.many .em{font-size:15px}.col small{font-size:13px;line-height:1.2;color:var(--soft);padding-inline:3px}
+.col i b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:3px;font-size:12px;font-size:clamp(10.5px,calc(100cqw/var(--n)/var(--em)),14px);font-style:normal;line-height:1.3;white-space:nowrap}
+.col .em{font-size:20px;line-height:34px}.col small{font-size:13px;line-height:1.2;color:var(--soft);padding-inline:3px}
 .dim{opacity:.38}
 /* pie chart */
 .pie{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px;align-items:center}
 .pie svg{display:block;width:100%;max-width:220px;margin-inline:auto;overflow:visible}
-.pie path,.pie circle{stroke:var(--bg);stroke-width:3;stroke-linejoin:round;cursor:pointer}
+.pie path,.pie circle{stroke:var(--bg);stroke-width:3;stroke-linejoin:round;cursor:pointer}.pie svg{user-select:none;-webkit-user-select:none}.pie g{outline:none;transition:transform .26s cubic-bezier(.3,1.5,.5,1),opacity .18s}.pie g.lit{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px))}
 .leg{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:34px;padding:3px 2px;border:0;background:none;text-align:left;font-size:15px;line-height:1.2;font-weight:500}
 .leg i{width:12px;height:12px;border-radius:3px}.leg b{font-variant-numeric:tabular-nums}
 /* line graph */
@@ -162,7 +159,7 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 #vday text{font-size:13px;fill:var(--soft)}
 /* expenses */
 .exp{border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.exp summary{list-style:none;cursor:pointer;display:grid;gap:7px;padding:12px 16px 15px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.exp summary{list-style:none;cursor:pointer;display:grid;gap:7px;padding:12px 16px 15px;border-radius:12px}
 .exp summary::-webkit-details-marker{display:none}
 .exp h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 3px}
 .exp h2 svg{width:28px;height:28px;fill:none;stroke:var(--hot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -386,23 +383,22 @@ function charts(list,spent,from,end,total){
   const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]), max=cs[0][1], worth=names=>names.reduce((n,c)=>n+(by[c]||0),0);marks=[];
   /* 1. the list */
   $('cats').replaceChildren(...cs.map(([c,v])=>{const i=mk('i');i.style.width=v/max*100+'%';return mk('div',{className:'cat'},mk('span',{textContent:tag(c)}),mk('b',{textContent:rs(v)}),i)}));
-  /* 2. the bar graph: few enough bars carry their own amounts, more get an axis */
-  {const few=cs.length<=5, tk=few?[0,max]:ticks(max), top=tk.at(-1), h=head();
+  /* 2. the bar graph: every bar carries its own amount */
+  {const n=cs.length, h=head(), amt=v=>{const t=n>5&&v>=1e4&&v<1e5?'₹'+Math.round(v/1e3)+'k':short(v);return n>10?t.slice(1):t};
     const look=p=>{const t=p||only, u=t||[cs[0][0]];h.show(rs(worth(u)),label(u));cols.forEach((c,k)=>{c.classList.toggle('dim',!!t&&!t.includes(cs[k][0]));c.setAttribute('aria-pressed',!!only?.includes(cs[k][0]))})};
-    const cols=cs.map(([c,v])=>{const bar=mk('i',{},...(few?[mk('b',{textContent:short(v)})]:[]));bar.style.height=v/top*164+'px';
-      return mk('button',{type:'button',className:'col','aria-label':c+', '+rs(v),onclick:()=>choose([c]),onpointerenter:e=>e.pointerType==='mouse'&&look([c]),onpointerleave:e=>e.pointerType==='mouse'&&look()},mk('span',{className:'well'},bar),mk('span',{className:'em',textContent:EMOJI[c]}),...(cs.length<=4?[mk('small',{textContent:c})]:[]))});
-    const lines=mk('div',{className:'lines'},...(few?[0]:tk).map(t=>{const u=mk('u',{},...(few?[]:[mk('span',{textContent:short(t)})]));u.style.bottom=t/top*100+'%';return u}));
-    const box=mk('div',{className:'cols'},lines,...cols);if(!few)box.style.setProperty('--axis','46px');box.classList.toggle('many',cs.length>8);
+    const cols=cs.map(([c,v])=>{const bar=mk('i',{},mk('b',{textContent:amt(v)}));bar.style.height=v/max*164+'px';
+      return mk('button',{type:'button',className:'col','aria-label':c+', '+rs(v),onclick:()=>choose([c]),onpointerenter:e=>e.pointerType==='mouse'&&look([c]),onpointerleave:e=>e.pointerType==='mouse'&&look()},mk('span',{className:'well'},bar),mk('span',{className:'em',textContent:EMOJI[c]}),...(n<=4?[mk('small',{textContent:c})]:[]))});
+    const box=mk('div',{className:'cols'},...cols);box.style.setProperty('--n',n);box.style.setProperty('--em',n>10?2:2.6);
     marks.push(look);$('vbar').replaceChildren(h,box)}
   /* 3. the pie chart: past seven slices, the smallest share one */
   {const big=cs.length<=7?cs:cs.filter(([c])=>c!=='Other').slice(0,6), rest=spent-big.reduce((s,x)=>s+x[1],0), col=paint(big.map(x=>x[0])), h=head();
     const parts=big.map(([c,v])=>[c,v,[c]]);if(cs.length>7)parts.push(['Everything else',rest,cs.map(x=>x[0]).filter(c=>!big.some(x=>x[0]===c))]);
     const pc=v=>{const p=v/spent*100;return p<1?'<1%':Math.round(p)+'%'};
     const look=p=>{const t=p||only, i=t?parts.findIndex(x=>t.every(c=>x[2].includes(c))):-1, u=t||parts[0][2];h.show(pc(worth(u)),label(u)+', '+rs(worth(u)));
-      [slices,legs].forEach(g=>g.forEach((x,k)=>x.classList.toggle('dim',!!t&&k!==i)));legs.forEach((x,k)=>x.setAttribute('aria-pressed',only?.join()===parts[k][2].join()))};
+      [slices,legs].forEach(g=>g.forEach((x,k)=>x.classList.toggle('dim',!!t&&k!==i)));slices.forEach((x,k)=>x.classList.toggle('lit',k===i&&parts.length>1));legs.forEach((x,k)=>x.setAttribute('aria-pressed',only?.join()===parts[k][2].join()))};
     const hover=i=>({onpointerenter:e=>e.pointerType==='mouse'&&look(parts[i][2]),onpointerleave:e=>e.pointerType==='mouse'&&look(),onclick:()=>choose(parts[i][2])});
     let a=0;const at=(t,r)=>(Math.sin(t)*r).toFixed(2)+' '+(-Math.cos(t)*r).toFixed(2), pie=sv('svg',{viewBox:'-100 -100 200 200',role:'img','aria-label':'Pie chart. '+parts.map(([c,v])=>c+' '+pc(v)).join(', ')});
-    const slices=parts.map(([c,v],i)=>{const w=v/spent*2*Math.PI, z=a+w, g=sv('g',{},parts.length===1?sv('circle',{r:97,fill:col[c]||GREY}):sv('path',{d:`M0 0L${at(a,97)}A97 97 0 ${w>Math.PI?1:0} 1 ${at(z,97)}Z`,fill:col[c]||GREY}));
+    const slices=parts.map(([c,v],i)=>{const w=v/spent*2*Math.PI, z=a+w, g=sv('g',{style:`--x:${(Math.sin(a+w/2)*7).toFixed(1)};--y:${(-Math.cos(a+w/2)*7).toFixed(1)}`},parts.length===1?sv('circle',{r:93,fill:col[c]||GREY}):sv('path',{d:`M0 0L${at(a,93)}A93 93 0 ${w>Math.PI?1:0} 1 ${at(z,93)}Z`,fill:col[c]||GREY}));
       a=z;return Object.assign(g,hover(i))});
     const legs=parts.map(([c,v],i)=>{const k=mk('i');k.style.background=col[c]||GREY;return mk('button',{type:'button',className:'leg',...hover(i)},k,mk('span',{textContent:tag(c)}),mk('b',{textContent:pc(v)}))});
     pie.append(...slices);marks.push(look);$('vpie').replaceChildren(h,mk('div',{className:'pie'},pie,mk('div',{},...legs)))}
