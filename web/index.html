@@ -105,13 +105,24 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .shot i{position:relative;display:block;overflow:hidden}.shot img{position:absolute;left:0;top:0;display:block;width:100%;height:auto}
 .shot span{display:block;padding:11px;border-top:1px solid var(--line);line-height:1.2}
 .draft h3{margin:0 0 12px;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+/* several payments from one screenshot: one strip and one line each */
+.many{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.many>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.many h3{margin:0;font-size:21px;line-height:1.2}.many>div:first-child b{font-size:21px;font-variant-numeric:tabular-nums}
+.many .say{margin:6px 0 0}.many .say+.shot{margin-top:14px}.one{border-top:1px solid var(--line);padding:16px 0 18px}:not(.one)+.one{margin-top:16px}
+.one .shot{max-width:none;margin:0 0 6px}.one .f{gap:8px}.one .f+.f{margin-top:10px}
+.pickline{display:flex;align-items:center;gap:8px;margin-right:-10px}.tick{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}.tick i{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:5px 0;font-style:normal;line-height:1.3}
+.tick input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;min-height:0;padding:0;margin:0;border:2px solid var(--soft);border-radius:7px;background:none;display:grid;place-items:center;cursor:pointer}
+.tick input:checked{background:var(--main);border-color:var(--main)}.tick input:checked::after{content:"";width:12px;height:6px;border:solid var(--on);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.tick b{font-size:19px;font-variant-numeric:tabular-nums}.tick span{color:var(--soft);font-weight:500}
+.off .shot,.off .tick b,.off .tick span{opacity:.5}.off .f{display:none}
+@media(min-width:760px){.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:center}.one .shot{grid-row:1/9;margin:0;align-self:start}.one>:not(.shot){grid-column:2}}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .f label{font-weight:600;font-size:15px;display:grid;gap:4px;align-content:start}.f .w{grid-column:1/-1}
 .need input{border:2px solid var(--bad)}
 .draft .say{margin:12px 0 0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 @media(max-width:600px){.add button{font-size:17px;padding-inline:12px}#opts{font-size:13px;padding-inline:9px}
 /* out of the way of the keyboard; it comes back a moment late so it never slides under a finger that is tapping a card's button */
-.add{transition:visibility 0s .4s}body:has(.draft:focus-within) .add,body:has(.draft:focus-within) #toast{visibility:hidden;transition:none}.draft .row .go{flex:1;min-height:52px}.item button{min-height:48px}}
+.add{transition:visibility 0s .4s}body:has(.draft:focus-within) .add,body:has(.draft:focus-within) #toast,body:has(#nform:focus-within) .add,body:has(#nform:focus-within) #toast,body:has(.one .f :focus) .add,body:has(.one .f :focus) #toast{visibility:hidden;transition:none}.draft .row .go,.many .row .go{flex:1;min-height:52px}.item button{min-height:48px}}
 </style>
 <section aria-label="Add an expense">
   <div class="add" id="add"><button class="go" id="up" type="button">Upload screenshot</button><button id="hand" type="button">Type it in</button><button id="opts" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h4M13 17h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg>Options</button></div>
@@ -171,8 +182,14 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--soft);line-height:1.3}.sum b{color:var(--ink);font-size:19px}
 #list{padding:0 16px 4px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--line)}
-.item span{overflow-wrap:anywhere;font-weight:600}.item small{font-size:15px;color:var(--soft);align-self:center;overflow-wrap:anywhere}
+.item span{overflow-wrap:anywhere;font-weight:600}.item small{font-size:15px;color:var(--soft);align-self:center;overflow-wrap:anywhere}.item em{display:inline-block;margin-right:9px;font-style:normal}
 .item div{display:flex;justify-content:flex-end;margin-right:-10px}
+.notes{margin-top:34px}.notes em{margin-left:6px;padding:3px 10px;border-radius:99px;background:var(--main);color:var(--on);font-size:14px;font-style:normal;font-weight:600;vertical-align:2px;white-space:nowrap}
+#npeek{color:var(--soft);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes[open] #npeek{display:none}
+textarea{display:block;width:100%;min-height:88px;max-height:280px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;font:inherit;resize:vertical;field-sizing:content}
+#nform{display:grid;gap:12px;padding:0 16px 16px}#nform .row{display:flex;gap:10px;align-items:flex-end}#nform label{flex:1;margin:0;font-size:15px;font-weight:500;color:var(--soft)}#nform label input{margin-top:4px;color:var(--ink);font-size:17px}#nform .row button{min-height:46px}
+#nlist{padding:0 16px 6px}.note{padding:13px 0 7px;border-top:1px solid var(--line)}.note p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.note div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-right:-10px}.note small{font-size:15px;color:var(--soft);overflow-wrap:anywhere}.note span{flex:none;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 18px;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:600;pointer-events:none} /* a tap on it reaches the button underneath */
 #toast button{pointer-events:auto;background:none;border:0;color:inherit;text-decoration:underline}
 </style>
@@ -195,6 +212,10 @@ main{padding-bottom:calc(98px + env(safe-area-inset-bottom))}.foot{display:flex;
     <div class="sorts"><span id="order" role="status"></span><div class="seg" id="by" role="group" aria-label="Arrange by"><button type="button">Date</button><button type="button">Price</button></div></div>
     <div id="list"></div></details>
 </div>
+<details class="exp notes" id="notes" hidden><summary><h2><span>Notes <em id="nnew" hidden></em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></h2><span id="npeek"></span></summary>
+  <form id="nform" novalidate><textarea id="ntext" rows="2" maxlength="800" aria-label="Your note" placeholder="Write a note"></textarea>
+    <div class="row"><label for="nname">Your name<input id="nname" maxlength="30" autocomplete="given-name"></label><button class="go" type="submit">Add note</button><button type="button" id="nstop" hidden>Cancel</button></div></form>
+  <div id="nlist"></div></details>
 <div class="foot"><button id="dkopen" type="button" hidden>Share budget</button></div>
 </main>
 <style>
@@ -358,7 +379,7 @@ function listing(){
   sorts.forEach((b,i)=>{const on=price===!!i;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',b.textContent+(on?', '+word.toLowerCase()+'. Press again to turn it round':''))});
   $('list').replaceChildren(...l.map(e=>mk('div',{className:'item'},
     mk('span',{textContent:e.reason}),mk('b',{textContent:rs(e.amount)}),
-    mk('small',{textContent:[dm(day(e.date)),tag(e.category),e.payee].filter(Boolean).join(' · ')}),
+    mk('small',{},...[dm(day(e.date))+(e.time?', '+clock(e.time):''),tag(e.category),e.payee].filter(Boolean).flatMap(t=>[mk('em',{textContent:t}),' '])),
     mk('div',{},mk('button',{type:'button',className:'bare',textContent:'Edit','aria-label':'Edit '+e.reason,onclick:()=>edit(e)}),mk('button',{type:'button',className:'bare',textContent:'Delete','aria-label':'Delete '+e.reason,onclick:()=>kill(e)})))));
 }
 /* picking the lit category again, or "Show all", brings everything back */
@@ -449,7 +470,7 @@ const store={
 };
 const say=(t,bad)=>{$('say').textContent=t;$('say').classList.toggle('bad',!!bad)};
 const failed=e=>e?.code==='quota_exceeded'?'Storage is full. Delete some old expenses and try again.':'That did not save. Check your connection and try again.';
-let tt;const toast=(t,undo)=>{const el=$('toast');el.hidden=false;el.firstChild.textContent=t;el.lastChild.hidden=!undo;el.lastChild.onclick=()=>{el.hidden=true;undo?.()};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,7000)};
+let tt;const toast=(t,undo,what='Undo')=>{const el=$('toast');el.hidden=false;el.firstChild.textContent=t;el.lastChild.hidden=!undo;el.lastChild.textContent=what;el.lastChild.onclick=()=>{el.hidden=true;undo?.()};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,7000)};
 async function kill(e){try{await store.del(e.id);toast('Deleted '+e.reason,()=>store.put(e).catch(x=>say(failed(x),1)))}catch(x){say(failed(x),1)}}
 
 /* the limit and the days a cycle covers: both phones share these */
@@ -468,30 +489,78 @@ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 /* check-before-saving cards */
 const blank=o=>({id:uidd(),date:today(),amount:'',reason:'',category:'',payee:'',note:'',picked:false,...o});
 function edit(e){if(!drafts.some(d=>d.id===e.id))drafts.unshift({...blank(e),amount:String(e.amount),picked:true,old:true});cards();$('drafts').scrollIntoView({behavior:'smooth',block:'center'})}
-const drop=d=>{drafts=drafts.filter(x=>x!==d);if(d.shot)URL.revokeObjectURL(d.shot.url)};
+const pages=d=>(d.many||[d]).map(r=>r.shot?.url).filter(Boolean);
+const drop=d=>{drafts=drafts.filter(x=>x!==d);const used=drafts.flatMap(pages);new Set(pages(d)).forEach(u=>used.includes(u)||URL.revokeObjectURL(u))};
 const whole=s=>{$('wimg').src=s.url;$('wimg').className=s.w>s.h*1.2?'wide':s.h>s.w*2.5?'long':'';$('whole').showModal();$('whole').scrollTop=0};
 $('whole').onclick=()=>$('whole').close();
 async function picture(f,at){if(!f)return null;try{const b=await createImageBitmap(f),w=b.width,h=b.height;b.close();return{url:URL.createObjectURL(f),w,h,at:at||[0,Math.min(1,.8*w/h)]}}catch{return null}}
+const strip=(shot,text)=>{const{url,w,h,at:[a,b]}=shot, i=mk('img',{src:url,alt:''}), v=mk('i',{},i);v.style.aspectRatio=w+'/'+Math.max(1,Math.round((b-a)*h));i.style.transform='translateY('+(-a*100).toFixed(3)+'%)';
+  return mk('button',{type:'button',className:'shot','aria-label':'See full screenshot',onclick:()=>whole(shot)},v,...(text?[mk('span',{textContent:'See full screenshot'})]:[]))};
+const clock=t=>{const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' am':' pm')};
+/* when it happened, so one day's expenses stay in order; without a time, when it was recorded */
+const stamp=d=>d.time?+new Date(d.date+'T'+d.time):Date.now();
+/* which of these are in the list already: each expense there can only stand for one of them */
+function had(rows){const left=items.slice(), hit=new Set;const take=ok=>{for(const r of rows){if(hit.has(r))continue;const i=left.findIndex(e=>e.date===r.date&&e.amount===num(r.amount)&&ok(e,r));if(i>=0){hit.add(r);left.splice(i,1)}}};
+  take((e,r)=>e.time&&e.time===r.time);take((e,r)=>!e.time||!r.time);return hit}
+const picker=(d,id)=>{const s=mk('select',{id},mk('option',{value:'',textContent:'Pick for me'}),...CATS.map(c=>mk('option',{value:c,textContent:tag(c)})));s.value=d.category;return s};
+/* several payments from one screenshot: checked together, recorded with one tap */
+function bunch(b){
+  const rows=b.many, sum=mk('b'), go=mk('button',{type:'submit',className:'go'}), foot=mk('p',{className:'say',role:'status'}), same=had(rows), all=[];
+  for(const r of rows)if(!r.touched)r.on=!same.has(r);
+  const tally=()=>{const on=rows.filter(r=>r.on), blanks=on.filter(r=>!r.reason.trim()&&r.payee).length;sum.textContent=rs(on.reduce((s,r)=>s+(num(r.amount)>0?num(r.amount):0),0));
+    go.textContent=on.length?'Record '+on.length+(on.length===1?' payment':' payments'):'Tick a payment to record it';go.disabled=!on.length;
+    const now=cycleOf(today()), past=on.filter(r=>okDate(r.date)&&cycleOf(r.date)<now).length;
+    foot.textContent=[blanks&&(blanks===1?'One has no reason. Leave it empty to save it':blanks+' have no reason. Leave them empty to save them')+' under the name in the picture.',past&&(past===on.length?(past===1?'This one is':'All of these are'):past===1?'One is':past+' are')+' from before '+dm(span(now)[0])+', so '+(past===1?'it counts':'they count')+' in an earlier cycle.'].filter(Boolean).join(' ');foot.hidden=!foot.textContent};
+  const one=r=>{const k=r.id, note=mk('p',{className:'say',role:'status'}), big=mk('b'), when=mk('span'), tick=mk('input',{type:'checkbox',id:'t'+k,checked:r.on});
+    const re=mk('input',{id:'r'+k,autocomplete:'off',placeholder:'What for?',value:r.reason,maxLength:120,enterKeyHint:'next','aria-label':'Reason'}), cat=picker(r,'c'+k);cat.setAttribute('aria-label','Category');
+    const am=mk('input',{id:'a'+k,inputMode:'decimal',autocomplete:'off',placeholder:'₹',value:r.amount}), dt=mk('input',{type:'date',id:'d'+k,value:r.date});
+    const la=mk('label',{htmlFor:'a'+k},'Amount',am), ld=mk('label',{htmlFor:'d'+k},'Date',dt), lr=mk('label',{},re), more=mk('div',{className:'f',hidden:!r.open&&!r.check.length},la,ld);
+    const edit=mk('button',{type:'button',className:'bare',textContent:'Edit','aria-expanded':!more.hidden,onclick:()=>{r.open=more.hidden;more.hidden=!r.open;edit.setAttribute('aria-expanded',r.open);if(!r.on){tick.checked=true;tick.onchange()}if(r.open)am.focus()}});
+    const box=mk('div',{className:'one',role:'group'},...(r.shot&&!r.shot.top?[strip(r.shot)]:[]),mk('div',{className:'pickline'},mk('label',{className:'tick',htmlFor:'t'+k},tick,mk('i',{},big,when)),edit),mk('div',{className:'f'},lr,mk('label',{},cat)),more,note);
+    const marks=()=>{const ok=num(r.amount)>0, dated=okDate(r.date);big.textContent=ok?rs(num(r.amount)):'₹?';when.textContent=(dated?dm(day(r.date)):'No date')+(r.time?', '+clock(r.time):'');box.classList.toggle('off',!r.on);box.setAttribute('aria-label',(r.reason||r.payee||'Payment')+', '+big.textContent);
+      la.classList.toggle('need',!ok||r.check.includes('amount'));ld.classList.toggle('need',!dated||r.check.includes('date'));lr.classList.toggle('need',!r.reason.trim()&&!r.payee);
+      const t=!r.on?(same.has(r)?'Already in your list.':''):same.has(r)?'You already have an expense for this amount on this date.':[r.check.includes('amount')&&'The amount was hard to read. Check it against the picture.',r.check.includes('date')&&'The date was not clear, so check it.'].filter(Boolean).join(' ');
+      note.textContent=t;note.hidden=!t;note.classList.toggle('bad',r.on&&!!t);tally()};
+    tick.onchange=()=>{r.on=tick.checked;r.touched=true;marks()};am.oninput=()=>{r.amount=am.value;r.check=r.check.filter(c=>c!=='amount');marks()};dt.oninput=()=>{r.date=dt.value;r.check=r.check.filter(c=>c!=='date');marks()};
+    re.oninput=()=>{r.reason=re.value;if(!r.picked){const g=guess(re.value);if(g||!r.read){r.category=g;cat.value=g}}marks()};cat.onchange=()=>{r.category=cat.value;r.picked=!!cat.value};
+    // the keyboard's own button goes on to the next empty reason; it never records anything
+    box.onkeydown=e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const i=all.indexOf(re), next=[...all.slice(i+1),...all.slice(0,i)].find((x,n)=>!x.value.trim()&&!x.closest('.off'));next?next.focus():e.target.blur()};
+    all.push(re);marks();return box};
+  const n=b.left, out=[n.in&&n.in+' received',n.failed&&n.failed+' that did not go through'].filter(Boolean).join(' and '), lead=rows.find(r=>r.shot?.top);
+  const said=[out&&'Left out: '+out+'.',n.edge&&(n.edge===1?'One more was cut off or could not be read, so add it yourself.':n.edge+' more were cut off or could not be read, so add them yourself.')].filter(Boolean).join(' ');
+  const form=mk('form',{className:'many',noValidate:true},mk('div',{},mk('h3',{textContent:rows.length+(rows.length===1?' payment':' payments')}),sum),...(said?[mk('p',{className:'say',textContent:said})]:[]),...(lead?[strip(lead.shot,1)]:[]),...rows.map(one),foot,mk('div',{className:'row'},go,mk('button',{type:'button',textContent:'Discard',onclick:()=>{drop(b);cards();say('')}})));
+  form.onsubmit=async ev=>{ev.preventDefault();const on=rows.filter(r=>r.on), bad=on.find(r=>!(num(r.amount)>0)||!okDate(r.date)||!r.reason.trim()&&!r.payee);
+    if(bad){const i=!(num(bad.amount)>0)?'a':!okDate(bad.date)?'d':'r', el=$(i+bad.id);el.closest('.f').hidden=false;el.focus();return}
+    if(!on.length)return;if(!ready){say('Your budget is still opening. Try again in a moment.',1);return}
+    go.disabled=true;go.textContent='Saving…';shriek();const done=[];
+    try{const now0=Date.now(), es=await Promise.all(on.map(async(r,i)=>({id:r.id,date:r.date,...(r.time?{time:r.time}:{}),amount:num(r.amount),reason:r.reason.trim()||r.payee,category:r.category||guess(r.payee)||await sort(r.reason.trim()||r.payee),payee:r.payee||'',at:(r.time?stamp(r):now0)+on.length-i})));
+      const m=es.map(e=>cycleOf(e.date)).sort().at(-1), was=pctOf(m);for(const e of es){await store.put(e);done.push(e)}drop(b);cards();
+      const now=pctOf(m,...es), hit=was==null?null:[25,50,75].find(t=>was>=t&&now<t);if(hit)guilt(hit,now);
+      if(!es.some(e=>cycleOf(e.date)===cur())&&!drafts.length){month=m===cycleOf(today())?null:m;render()}
+      say(saved?'':NOSAVE,!saved);if(!$('guilt').open)toast((es.length===1?'1 payment':es.length+' payments')+' recorded, '+rs(es.reduce((s,e)=>s+e.amount,0)),async()=>{try{for(const e of es)await store.del(e.id)}catch(x){say(failed(x),1)}});
+    }catch(x){b.many=rows.filter(r=>!done.some(e=>e.id===r.id));cards();say(failed(x),1)}};
+  tally();return form}
 function cards(){
   $('drafts').replaceChildren(...drafts.map(d=>{
+    if(d.many)return bunch(d);
     const k=d.id, note=mk('p',{className:'say',role:'status'});
-    const opt=mk('select',{id:'c'+k},mk('option',{value:'',textContent:'Pick for me'}),...CATS.map(c=>mk('option',{value:c,textContent:tag(c)})));opt.value=d.category;
+    const opt=picker(d,'c'+k);
     const dt=mk('input',{type:'date',id:'d'+k,value:d.date}), am=mk('input',{id:'a'+k,inputMode:'decimal',autocomplete:'off',placeholder:'₹',value:d.amount}), re=mk('input',{id:'r'+k,autocomplete:'off',placeholder:'What was this for?',value:d.reason,maxLength:120});
     const wrap=(t,i,c)=>mk('label',{className:c||'',htmlFor:i.id},t,i);
     const lr=wrap('Reason',re,'w'), la=wrap('Amount',am), ld=wrap('Date',dt);
     const marks=()=>{lr.classList.toggle('need',!re.value.trim());la.classList.toggle('need',!(num(am.value)>0));ld.classList.toggle('need',!okDate(dt.value));
-      const twin=!d.old&&items.some(e=>e.date===d.date&&e.amount===num(d.amount));
+      const twin=!d.old&&had([d]).size>0;
       note.textContent=[!d.reason.trim()&&(d.payee?'Paid to '+d.payee+', but it does not say why. What was it for?':'What was this for?'),d.note,twin&&'You already have an expense for this amount on this date.'].filter(Boolean).join(' ');note.hidden=!note.textContent;note.classList.toggle('bad',!d.reason.trim()||twin)};
     dt.oninput=()=>{d.date=dt.value;marks()};am.oninput=()=>{d.amount=am.value;marks()};
     re.oninput=()=>{d.reason=re.value;if(!d.picked){const g=guess(re.value);if(g||!d.read){d.category=g;opt.value=g}}marks()};
     opt.onchange=()=>{d.category=opt.value;d.picked=!!opt.value};
     const go=mk('button',{type:'submit',className:'go',textContent:d.old?'Save changes':'Record payment'});
-    const pic=[];if(d.shot){const{url,w,h,at:[a,b]}=d.shot, i=mk('img',{src:url,alt:''}), v=mk('i',{},i), e=mk('button',{type:'button',className:'shot',onclick:()=>whole(d.shot)},v,mk('span',{textContent:'See full screenshot'}));v.style.aspectRatio=w+'/'+Math.round((b-a)*h);i.style.transform='translateY('+(-a*100).toFixed(2)+'%)';pic.push(e)}
+    const pic=d.shot?[strip(d.shot,1)]:[];
     const form=mk('form',{className:'draft',noValidate:true},mk('h3',{textContent:d.old?'Edit expense':d.read?'Is this right?':'New expense'}),...pic,mk('div',{className:'f'},lr,la,ld,wrap('Category',opt,'w')),note,mk('div',{className:'row'},go,mk('button',{type:'button',textContent:d.old?'Cancel':'Discard',onclick:()=>{drop(d);cards()}})));
     form.onsubmit=async ev=>{ev.preventDefault();marks();const bad=form.querySelector('.need input');if(bad){bad.focus();return}
       if(!ready){say('Your budget is still opening. Try again in a moment.',1);return}
       go.disabled=true;go.textContent='Saving…';if(!d.old)shriek();
-      try{const cat=d.category||await sort(d.reason);const e={id:d.id,date:d.date,amount:num(d.amount),reason:d.reason.trim(),category:cat,payee:d.payee||'',at:d.at||Date.now()};
+      try{const cat=d.category||await sort(d.reason);const e={id:d.id,date:d.date,...(d.time?{time:d.time}:{}),amount:num(d.amount),reason:d.reason.trim(),category:cat,payee:d.payee||'',at:d.at||stamp(d)};
         const m=cycleOf(e.date), was=pctOf(m);await store.put(e);drop(d);form.remove();
         const now=pctOf(m,e);const hit=was==null?null:[25,50,75].find(t=>was>=t&&now<t);if(hit&&!d.old)guilt(hit,now);
         if(m!==cur()&&!drafts.length){month=m===cycleOf(today())?null:m;render()}
@@ -523,15 +592,22 @@ async function read(files){
     if(files.some(f=>!lim.mediaTypes.includes(f.type)))throw{code:'image_rejected'};
     const use=files.slice(0,lim.maxCount);
     const r=await sample.json(prompt(),{images:use,signal:ctl.signal,cache:false});
-    const paid=Array.isArray(r?.payments)?r.payments:[], pics=await Promise.all(paid.map(p=>picture(p.file||use[(p.image||+(use.length===1))-1],p.at)));
-    const got=paid.map((p,i)=>{
+    const paid=Array.isArray(r?.payments)?r.payments:[], from=paid.map(p=>p.file||use[(p.image||+(use.length===1))-1]), seen=new Map;for(const f of from)if(f&&!seen.has(f))seen.set(f,await picture(f));
+    const left={};for(const k of['in','failed','edge'])left[k]=Math.max(0,Math.round(+r?.left?.[k]||0));
+    const each=paid.map((p,i)=>{const pic=seen.get(from[i]), shot=pic&&{...pic,at:p.at||pic.at,top:!p.at};
       const cur=String(p.currency||'INR').toUpperCase().slice(0,3), a=num(p.amount), dated=okDate(String(p.date||'')), notes=[];
       if(!dated)notes.push('No date was visible, so this uses today.');
       if(cur!=='INR')notes.push('The screenshot says '+(a>0?inr.format(a):'')+' '+cur+'. Enter the amount in rupees.');
-      return blank({shot:pics[i],read:true,date:dated?p.date:today(),amount:cur==='INR'&&a>0?String(a):'',reason:p.reason?String(p.reason).slice(0,120):'',payee:p.payee?String(p.payee).slice(0,80):'',category:p.reason&&CATS.includes(p.category)?p.category:'',note:notes.join(' ')})});
+      return blank({shot,read:true,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time||'')?p.time:'',check:[...(Array.isArray(p.check)?p.check:[]),...(dated?[]:['date']),...(cur==='INR'&&a>0?[]:['amount'])].filter((c,n,l)=>l.indexOf(c)===n),date:dated?p.date:today(),amount:cur==='INR'&&a>0?String(a):'',reason:p.reason?String(p.reason).slice(0,120):'',payee:p.payee?String(p.payee).slice(0,80):'',category:p.reason&&CATS.includes(p.category)?p.category:'',note:notes.join(' ')})});
+    // two or more from one screenshot go on one card; the same row in two overlapping screenshots counts once
+    const crowd=i=>from[i]&&from.filter(f=>f===from[i]).length>1, got=each.filter((d,i)=>!crowd(i)), rows=[];
+    each.forEach((d,i)=>{if(crowd(i)&&!rows.some(o=>o.shot?.url!==d.shot?.url&&o.date===d.date&&o.amount===d.amount&&o.time===d.time&&o.payee.toLowerCase()===d.payee.toLowerCase()))rows.push(d)});
+    if(rows.length)got.unshift({id:uidd(),many:rows,left});
     drafts=[...got,...drafts];cards();
     const extra=files.length>use.length?' Only the first '+use.length+' screenshots were read.':'';
-    if(got.length)say((got.length===1?'Found 1 payment.':'Found '+got.length+' payments.')+(got.length===1?' Check it, then record it.':' Check them, then record each one.')+extra);else say('No payment was found in that screenshot. Try another, or type it in.'+extra,1);
+    const n=each.length-rows.length, away=!rows.length&&left.in+left.failed?' Left out: '+[left.in&&left.in+' received',left.failed&&left.failed+' that did not go through'].filter(Boolean).join(' and ')+'.':'';
+    if(rows.length){say((n?'Found '+(rows.length+n)+' payments. Check them, then record them.':'')+extra);const el=$('drafts').firstChild;requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))}
+    else if(got.length)say((got.length===1?'Found 1 payment. Check it, then record it.':'Found '+got.length+' payments. Check them, then record each one.')+away+extra);else say(away?'There is nothing to record in that screenshot.'+away:'No payment was found in that screenshot. Try another, or type it in.'+extra,1);
   }catch(e){if(e?.code==='cancelled')say('Stopped. Nothing was recorded.');else say(WHY[e?.code]||'That screenshot could not be read. The first one needs internet to set up the reader. Try again, or type it in.',1)}
   ctl=null;$('busy').hidden=true;$('say').hidden=false;$('up').disabled=false;
 }
@@ -542,13 +618,30 @@ const GUILT={
  75:['Oh look. Another expense.','A quarter of the money is gone. Was it worth it?','And so it begins. Again.','That money had plans. You had other ones.','Spending already? The month has only just met you.'],
  50:["Half gone. You're supposed to be saving. You know that, right?",'Half the budget is dead, and you were the last one seen with it.','Remember that promise about saving? The debt does.',"You didn't need that. We both know you didn't.",'You tapped that button like it was nothing. It was half your month.'],
  25:["At this point, I've just given up.",'I believed in you. That was my mistake.','The debt says thank you. You keep it alive.','Look at what is left. Now look at what you bought. Now sit with that.','Future you has to pay for this. Future you is so tired.']};
-/* percent left in a cycle, with an optional just-saved expense counted once */
-const pctOf=(m,e)=>{const l=limitFor(m);if(!l)return null;const s=items.filter(x=>cycleOf(x.date)===m&&x.id!==e?.id).reduce((a,x)=>a+x.amount,0)+(e?e.amount:0);return(l-s)/l*100};
+/* percent left in a cycle, with just-saved expenses counted once */
+const pctOf=(m,...es)=>{const l=limitFor(m);if(!l)return null;const s=[...items.filter(x=>!es.some(e=>e.id===x.id)),...es].filter(x=>cycleOf(x.date)===m).reduce((a,x)=>a+x.amount,0);return(l-s)/l*100};
 const last={};
 function guilt(t,p){let n;try{last[t]??=+(localStorage.getItem('g'+t)??-1)}catch{}do n=Math.floor(Math.random()*5);while(n===last[t]);last[t]=n;try{localStorage.setItem('g'+t,n)}catch{}
   const d=$('guilt');d.dataset.t=t;$('gp').textContent=p<0?'Nothing left':'Only '+Math.floor(p)+'% left';$('gt').textContent=GUILT[t][n];$('toast').hidden=true;if(!d.open)d.showModal();if(t===25)window.DKsound?.voice()}
 $('gx').onclick=()=>$('guilt').close();
 $('guilt').addEventListener('cancel',e=>e.preventDefault());
+
+/* notes: everyone who has the budget code can read and write them */
+if(window.DKnotes){const N=window.DKnotes, box=$('notes'), mem=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem('dk.'+k)):localStorage.setItem('dk.'+k,JSON.stringify(v))}catch{return null}};
+  let me=mem('me'), changing=null;if(!me)mem('me',me=uidd());const seen=new Set(mem('nseen')||[]), told=new Set, fresh=new Set;
+  const when=t=>{const d=new Date(t);return dm(d)+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})};
+  const form=n=>{changing=n;$('ntext').value=n?n.text:'';$('nform').querySelector('.go').textContent=n?'Save note':'Add note';$('nstop').hidden=!n};
+  const draw=()=>{const all=N.all(), isNew=all.filter(n=>n.dev!==me&&!seen.has(n.id));box.hidden=false;
+    if(box.open&&!document.hidden&&isNew.length){for(const n of isNew){seen.add(n.id);fresh.add(n.id)}mem('nseen',[...seen].filter(i=>all.some(n=>n.id===i)));isNew.length=0}
+    $('nnew').hidden=!isNew.length;$('nnew').textContent=isNew.length+' new';
+    $('npeek').textContent=all.length?all[0].by+': '+all[0].text.replace(/\s+/g,' '):'Everyone with the code for this budget can read and write here.';
+    const ring=isNew.filter(n=>!told.has(n.id));if(ring.length){for(const n of ring)told.add(n.id);toast(isNew.length===1?'New note from '+isNew[0].by:isNew.length+' new notes',()=>{box.open=true;box.scrollIntoView({behavior:'smooth',block:'start'})},'Read')}
+    $('nlist').replaceChildren(...all.map(n=>mk('div',{className:'note'},mk('p',{textContent:n.text}),mk('div',{},mk('small',{textContent:n.by+', '+when(n.at)+(n.ed?', edited':'')+(fresh.has(n.id)?' (new)':'')}),
+      mk('span',{},...(n.dev===me?[mk('button',{type:'button',className:'bare',textContent:'Edit',onclick:()=>{form(n);$('ntext').focus()}})]:[]),mk('button',{type:'button',className:'bare',textContent:'Delete',onclick:async()=>{const{id,...v}=n;if(changing?.id===id)form(null);await N.set(id,null);toast('Note deleted',()=>N.set(id,v))}}))))))};
+  $('nname').value=mem('name')||'';box.ontoggle=()=>{if(!box.open)fresh.clear();draw()};$('nstop').onclick=()=>form(null);
+  $('nform').onsubmit=async e=>{e.preventDefault();const text=$('ntext').value.trim(), by=$('nname').value.trim();if(!text){$('ntext').focus();return}if(!by){$('nname').focus();return}
+    mem('name',by);const old=changing;form(null);await N.set(old?.id||uidd(),{text,by,dev:me,at:old?.at||Date.now(),...(old?{ed:1}:{})});document.activeElement.blur();toast(old?'Note saved':'Note added')};
+  N.onchange(draw);draw();document.addEventListener('visibilitychange',()=>document.hidden||draw())}
 
 /* start */
 const NOSAVE='Nothing can be saved here right now.';
@@ -567,7 +660,7 @@ async function boot(){
   col.onSnapshot(s=>{items=s.docs.map(x=>({...x.data(),id:x.id})).filter(e=>okDate(String(e.date))&&typeof e.amount==='number').map(e=>({...e,reason:String(e.reason||'').replace(/^s ?: *(?=\S)/i,''),category:CATS.includes(e.category)?e.category:'Other'}));if(!s.metadata.fromCache||s.size)listKnown=true;check()},lost);
 }
 const start=(d)=>{if(Array.isArray(d?.drafts))drafts=d.drafts;if(/^\d{4}-\d\d$/.test(d?.month||''))month=d.month;render();cards();boot()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({drafts:drafts.map(({shot,...d})=>d),month}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({drafts:drafts.map(({shot,...d})=>d.many?{...d,many:d.many.map(({shot,...r})=>r)}:d),month}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>

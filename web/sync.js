@@ -53,10 +53,14 @@ window.DKvoice={get(){const m=view.l.voice;if(!m?.n)return null;let d='';for(let
   onchange(f){let was;subs.push(()=>{const k=DKvoice.get()?.id;if(k!==was){was=k;f()}})},
   // the doubled slash makes the Android app hand this address to the phone's browser
   link:()=>here().replace(location.origin,location.origin+'/')+'#voice-'+code};
+// notes for everyone on this budget; each one is small enough for the database rules (800 characters at most)
+window.DKnotes={all:()=>Object.entries(view.l).filter(([k,v])=>k.startsWith('note-')&&v?.text).map(([k,v])=>({...v,id:k.slice(5)})).sort((a,b)=>b.at-a.at),
+  set:(id,v)=>write('l/note-'+id,v),
+  onchange(f){let was;subs.push(()=>{const k=JSON.stringify(DKnotes.all());if(k!==was){was=k;f()}})}};
 const list={doc:i=>({set:d=>write('e/'+i,d),delete:()=>write('e/'+i,null)}),onSnapshot:f=>sub(f,()=>{const e=freeze(view.e),docs=Object.keys(e).map(k=>({id:k,data:()=>e[k]}));return{docs,size:docs.length,metadata:meta(),sig:e}})};
 const sample=async()=>({text:''});
 sample.limits=async()=>({images:{maxCount:10,mediaTypes:['image/png','image/jpeg','image/webp','image/gif','image/bmp']}});
-sample.json=async(p,o={})=>{if(!o.images)return{category:'Other'};const out=[];for(const f of o.images){if(o.signal?.aborted)throw{code:'cancelled'};const r=await DKread(f);if(r)out.push({...r,file:f})}if(o.signal?.aborted)throw{code:'cancelled'};return{payments:out}};
+sample.json=async(p,o={})=>{if(!o.images)return{category:'Other'};const out=[],left={in:0,failed:0,edge:0}, seen=new Set;for(const f of o.images){if(o.signal?.aborted)throw{code:'cancelled'};const r=await DKread(f);if(r?.list){left.edge+=r.off.edge;for(const k of['in','failed'])for(const id of r.off.ids[k].filter(id=>!seen.has(k+id)))left[k]++;for(const k of['in','failed'])r.off.ids[k].forEach(id=>seen.add(k+id));out.push(...r.list.map(x=>({...x,file:f})))}else if(r)out.push({...r,file:f})}if(o.signal?.aborted)throw{code:'cancelled'};return{payments:out,left}};
 let ready_;const ready=new Promise(r=>ready_=r);
 window.claude={use:async n=>{await ready;return({db:{doc:()=>limits,collection:()=>list},user:{id:async()=>'me'},sample})[n]??null}};
 
